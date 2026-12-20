@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "pubchem_database",
+    "name": "pubchem-database",
+    "description": "Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics. Use when a user asks about a specific chemical, drug, or molecule.",
+    "path": "skills/pubchem_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/pubchem_database/scripts/pubchem_api.py",
+      "skills/pubchem_database/scripts/pubchem_query_normalizer.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "pubchem",
+        "official_api": "https://pubchem.ncbi.nlm.nih.gov",
+        "license_note": "遵守 PubChem PUG-REST 使用政策和 NCBI 访问限制。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

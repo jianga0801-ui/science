@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "unibind_database",
+    "name": "unibind-database",
+    "description": "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by species, cell line, or TF name. Don't use to query specific intervals, locations, genes, motif models or expression data.",
+    "path": "skills/unibind_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/unibind_database/scripts/unibind_api.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "unibind",
+        "official_api": "https://unibind.uio.no/api",
+        "license_note": "遵守 UniBind 使用与引用要求，保留 TF、dataset 与坐标版本。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

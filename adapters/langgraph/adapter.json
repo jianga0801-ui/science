@@ -1,0 +1,7 @@
+{
+  "adapter_id": "langgraph",
+  "display_name": "LangGraph",
+  "entrypoint": "README.md",
+  "copies_business_logic": false,
+  "notes": "Compose skills as graph nodes while keeping shared scripts and compliance metadata centralized."
+}

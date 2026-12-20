@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "opentargets_database",
+    "name": "opentargets-database",
+    "description": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification.",
+    "path": "skills/opentargets_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/opentargets_database/scripts/query_opentargets.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "opentargets",
+        "official_api": "https://api.platform.opentargets.org/api/v4/graphql",
+        "license_note": "遵守 Open Targets Platform 数据许可和引用要求。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

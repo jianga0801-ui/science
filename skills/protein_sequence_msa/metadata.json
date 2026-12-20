@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "protein_sequence_msa",
+    "name": "protein-sequence-msa",
+    "description": "Performs multiple sequence alignment of proteins with EBI Clustal Omega. Use when you need to align multiple sequences to assess similarity, domain conservation, or key residue conservation. Supports up to 4000 sequences and a maximum file size of 4 MB. Do not use to search for homologous proteins in a database (use MMseqs2, BLAST), align non-protein sequences (DNA, RNA), perform structural alignment (use Foldseek, PyMOL), or if you only have a single sequence.",
+    "path": "skills/protein_sequence_msa"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/protein_sequence_msa/scripts/msa_align.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "protein_msa",
+        "official_api": "https://www.ebi.ac.uk/Tools/services/rest/clustalo/",
+        "license_note": "遵守 EMBL-EBI Job Dispatcher 使用条款，避免高频提交。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

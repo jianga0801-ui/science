@@ -7,6 +7,7 @@
 ## Type of change
 
 - [ ] Bug fix
+- [ ] New skill or adapter
 - [ ] Documentation
 - [ ] Test
 - [ ] Network profile improvement
@@ -15,8 +16,7 @@
 ## Checklist
 
 - [ ] `python tools/release_check.py` returns status `ok`.
-- [ ] `python -m pytest tests/` passes.
-- [ ] No customer package IDs, emails, proxy URLs, or API keys in any file.
+- [ ] `python -m unittest discover -s tests -v` passes.
+- [ ] No emails, proxy URLs, or API keys in any committed file.
 - [ ] If user-visible behavior changed, both `README.md` and `README.zh-CN.md` were updated together.
 - [ ] If a skill's behavior changed, its `metadata.json` is still accurate.
-- [ ] This change does not duplicate commercial-edition features (see CONTRIBUTING.md).

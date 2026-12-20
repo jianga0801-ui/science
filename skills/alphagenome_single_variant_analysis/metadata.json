@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "alphagenome_single_variant_analysis",
+    "name": "alphagenome-single-variant-analysis",
+    "description": "Analyzes genetic variant effects on gene expression (RNA-seq), chromatin accessibility (DNASE), histone marks (ChIP), and transcription factors using the AlphaGenome API. Use when the user asks about non-coding variant effects, pathogenicity, clinical significance, disease associations, functional effects, gene expression changes, splicing disruption, or regulatory effects in promoters and enhancers. Also use for resolving biological terms to tissue/cell-type ontologies (UBERON/CL) or analyzing variants in chr:pos:ref>alt format.",
+    "path": "skills/alphagenome_single_variant_analysis"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/alphagenome_single_variant_analysis/scripts/analyze_ism.py",
+      "skills/alphagenome_single_variant_analysis/scripts/generate_ontology_mapping.py",
+      "skills/alphagenome_single_variant_analysis/scripts/interpret_splicing.py",
+      "skills/alphagenome_single_variant_analysis/scripts/lookup_gene_info.py",
+      "skills/alphagenome_single_variant_analysis/scripts/resolve_ontology_terms.py",
+      "skills/alphagenome_single_variant_analysis/scripts/visualize_genome_tracks.py",
+      "skills/alphagenome_single_variant_analysis/scripts/visualize_variant_effects.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "alphagenome",
+        "official_api": "https://deepmind.google.com/science/alphagenome/",
+        "license_note": "遵守 AlphaGenome 服务、Google Cloud Storage 文件和模型使用条款。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

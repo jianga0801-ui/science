@@ -1,0 +1,9 @@
+{
+  "profile": "enterprise",
+  "description": "企业/机构内网模板。默认不内置私有地址，可通过 SCIENCE_NETWORK_PROFILE_DIR 指定自定义内网配置。",
+  "source_overrides": {
+    "*": {
+      "strategy": "customize_per_enterprise_network"
+    }
+  }
+}

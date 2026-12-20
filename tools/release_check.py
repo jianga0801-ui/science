@@ -29,7 +29,6 @@ REQUIRED_DOCS = (
     "CHANGELOG.md",
     "docs/install-guide.md",
     "docs/troubleshooting.md",
-    "docs/editions-comparison.md",
     "docs/inventory/data-source-license-matrix.md",
     "docs/inventory/network-risk-matrix.md",
     "docs/inventory/skills-inventory.md",

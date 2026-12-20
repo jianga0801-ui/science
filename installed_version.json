@@ -1,7 +1,7 @@
 {
   "package_id": "science-skills",
-  "version": "0.1.1",
-  "current_edition": "free",
+  "version": "1.0.0",
+  "current_edition": "open-source",
   "package_manifest": "config/package_manifest.json",
   "license": "Apache-2.0",
   "upstream": {

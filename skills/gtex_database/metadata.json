@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "gtex_database",
+    "name": "gtex-database",
+    "description": "Use when you want to retrieve quantitative RNA expression data and variant eQTL information from the GTEx (Genotype-Tissue Expression) Project across 54 non-diseased tissue sites.",
+    "path": "skills/gtex_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/gtex_database/scripts/gtex_cli.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "gtex",
+        "official_api": "https://gtexportal.org/api/v2",
+        "license_note": "遵守 GTEx Portal 使用和引用要求，保留组织与版本信息。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

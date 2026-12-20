@@ -146,7 +146,7 @@ def _check_license(root_dir: pathlib.Path) -> dict[str, Any]:
   manifest_path = root_dir / "config" / "package_manifest.json"
   if not manifest_path.exists():
     return _warn(
-        "未找到产品分包 manifest，无法确认本地授权状态。",
+        "未找到技能包 manifest，无法确认本地元数据。",
         manifest="config/package_manifest.json",
     )
 
@@ -154,34 +154,24 @@ def _check_license(root_dir: pathlib.Path) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
   except (OSError, json.JSONDecodeError) as exc:
     return _fail(
-        f"产品分包 manifest 无法读取或不是合法 JSON: {exc}",
+        f"技能包 manifest 无法读取或不是合法 JSON: {exc}",
         manifest="config/package_manifest.json",
     )
 
   current_edition = manifest.get("current_edition")
   editions = manifest.get("editions", {})
   edition_manifest = editions.get(current_edition)
-  customer_package_id = manifest.get("customer_package_id")
-  license_status = manifest.get("license_status", "unknown")
 
   if not current_edition or not isinstance(edition_manifest, dict):
     return _fail(
-        "产品分包 manifest 缺少有效的 current_edition。",
-        manifest="config/package_manifest.json",
-    )
-
-  if current_edition != "free" and not customer_package_id:
-    return _fail(
-        "当前商业版本缺少客户专属包编号。",
-        edition=current_edition,
+        "技能包 manifest 缺少有效的 current_edition。",
         manifest="config/package_manifest.json",
     )
 
   return _ok(
       edition=current_edition,
       package_id=edition_manifest.get("package_id"),
-      customer_package_id=customer_package_id,
-      license_status=license_status,
+      license=manifest.get("license", "Apache-2.0"),
       manifest="config/package_manifest.json",
       adapters=edition_manifest.get("adapters", []),
   )

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "ncbi_sequence_fetch",
+    "name": "ncbi-sequence-fetch",
+    "description": "Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. Supports direct accession lookup, CDS translation, gene+organism search, locus lookup, PubMed-linked sequences, patent protein extraction, and organism+length fallback search. Use when you need to fetch biological sequences by accession, gene name, locus tag, PubMed ID, or patent number.",
+    "path": "skills/ncbi_sequence_fetch"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/ncbi_sequence_fetch/scripts/ncbi_fetch.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "ncbi_sequence",
+        "official_api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+        "license_note": "遵守 NCBI 序列数据库使用政策，保留 accession、版本和数据库名称。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

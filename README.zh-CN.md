@@ -1,71 +1,76 @@
-# Science Skills（开源免费版）
+# Science Skills
 
 > 面向科研数据库工作流的开源 Agent 技能包，内置国内网络感知、中文查询归一化与本地诊断工具。
 
 **语言**：[English](README.md) | 简体中文（本页）
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](CHANGELOG.md)
-[![Editions](https://img.shields.io/badge/版本-免费%20%7C%20Pro%20%7C%20企业-orange.svg)](docs/editions-comparison.md)
+[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-37-blue.svg)](docs/inventory/skills-inventory.md)
 
-Science Skills 是一个开源的 Agent "技能"集合，让 AI 编程或科研助手（Claude Code、Codex、Cursor 等）能够以**更可靠、对中国大陆网络更友好**的方式去查询主流科研数据库 —— 本免费版覆盖 PubMed 与 RCSB PDB。
+Science Skills 是一个完全开源的 Agent 技能集合，内置 **37 个**科研数据库与工作流技能，让 AI 编程或科研助手（Claude Code、Codex、Cursor、Dify、LangGraph 等）能够以**更可靠、对中国大陆网络更友好**的方式访问主流科研数据库——涵盖文献检索、蛋白与结构、基因组与变异、通路与本体、药物化学与临床试验等场景。
 
-它**不**替代上游数据库本身。它提供的是本地的 Agent 指令、脚本、网络 profile、诊断工具与元数据，让 Agent 在调用这些数据库时更安全、更一致，并保留正确的署名信息。
-
-本免费版（Free）是该项目的开源基线。商业 **Pro** 版与 **Enterprise**（企业）版在此之上扩展了更多数据库、更多 profile 与配套支持 —— 详见 [docs/editions-comparison.md](docs/editions-comparison.md)。
+它**不**替代上游数据库本身，而是提供本地 Agent 指令、脚本、网络 profile、中文查询归一化、诊断工具与元数据，使调用更稳定、更一致，并完整保留上游标识符与署名信息。
 
 ---
 
 ## 目录
 
-1. [免费版包含哪些内容](#免费版包含哪些内容)
+1. [包含内容](#包含内容)
 2. [安装](#安装)
 3. [快速开始](#快速开始)
 4. [网络 Profile](#网络-profile)
 5. [可选代理](#可选代理)
 6. [Science Doctor 本地体检](#science-doctor-本地体检)
-7. [版本对比：免费 / Pro / 企业](#版本对比免费--pro--企业)
-8. [Agent 兼容性](#agent-兼容性)
-9. [第三方数据库使用条款](#第三方数据库使用条款)
-10. [上游署名](#上游署名)
-11. [参与贡献](#参与贡献)
-12. [许可证](#许可证)
-13. [免责声明](#免责声明)
+7. [Agent 兼容性](#agent-兼容性)
+8. [第三方数据库使用条款](#第三方数据库使用条款)
+9. [上游署名](#上游署名)
+10. [参与贡献](#参与贡献)
+11. [许可证](#许可证)
+12. [免责声明](#免责声明)
 
 ---
 
-## 免费版包含哪些内容
+## 包含内容
 
 | 组件 | 具体内容 |
 |---|---|
-| 技能（Skills） | `pubmed_database`、`pdb_database`、`science_skills_common`（共享 HTTP 客户端） |
-| 网络 Profile | `china`（**内置默认值**，国内优化镜像，覆盖选定下载场景）、`base`（仅官方源，需手动切换） |
-| 适配器（Adapters） | Codex、Claude Code、Cursor |
-| 工具 | `science_doctor.py`（本地体检）、`release_check.py`（仓库自检） |
-| 中文查询归一化 | PubMed、PDB |
-
-免费版定位轻量。商业 Pro 版在此基础上增加 UniProt、AlphaFold、ChEMBL、PubChem、OpenAlex / EuropePMC、ClinVar、dbSNP、Ensembl、ClinicalTrials 等技能 —— 详见 [editions-comparison.md](docs/editions-comparison.md)。
+| 技能（37 个） | 文献（`pubmed`、`openalex`、`europepmc`、`arxiv`、`biorxiv`）；蛋白与结构（`uniprot`、`pdb`、`alphafold`、`foldseek`、`interpro`、`hpa`、`string`、`pymol`、`protein_sequence_msa`、`protein_sequence_similarity_search`）；基因组与调控（`ensembl`、`clinvar`、`dbsnp`、`gnomad`、`gtex`、`alphagenome`、`encode_ccres`、`jaspar`、`unibind`、`ucsc_conservation_and_tfbs`、`ncbi_sequence_fetch`）；通路与本体（`reactome`、`quickgo`、`embl_ebi_ols`）；化学与临床（`pubchem`、`chembl`、`openfda`、`opentargets`、`clinical_trials`）；公共与辅助工具（`science_skills_common`、`uv`、`workflow_skill_creator`）。完整清单见 [docs/inventory/skills-inventory.md](docs/inventory/skills-inventory.md)。 |
+| 网络 Profile | `china`（**内置默认值**，国内优化镜像 + Europe PMC 备选 + 国内 PyPI 镜像）、`base`（仅官方源）、`enterprise`（内网 / 私有镜像模板） |
+| 适配器（5 个） | Codex、Claude Code、Cursor、Dify、LangGraph |
+| 工具 | `science_doctor.py`（本地体检）、`release_check.py`（仓库自检）、`merge_profiles.py`（base + overlay 配置合成） |
+| 中文查询归一化 | AlphaFold、ChEMBL、ClinVar、dbSNP、Ensembl、gnomAD、OpenAlex、openFDA、PDB、PubChem、PubMed、UniProt |
 
 ---
 
 ## 安装
 
-1. 将本目录复制到您的 Agent 技能 / 插件位置：
+1. 将技能文件放到你的 AI Agent 技能 / 插件目录：
    - **Claude Code（CLI 插件）**：放到 `~/.claude/plugins/`（Windows：`%USERPROFILE%\.claude\plugins\`）。
-   - **Codex / Cursor**：参照各自客户端文档中本地技能的路径。
-2. 重启 AI 终端，使其加载新技能。
+   - **Codex / Cursor / `.agents`**：将 `skills/` 复制到 `~/.agents/skills/`（Windows：`%USERPROFILE%\.agents\skills\`）或对应客户端的技能目录。
+2. 在仓库根目录安装共享 Python 包：
 
-完成。默认网络 profile 为 `china`，中国大陆用户无需额外配置即可获得合理默认值。
+```powershell
+# Windows PowerShell / CMD
+python -m pip install .\skills\science_skills_common
+```
 
-如果运行有异常，先跑本地体检：
+```bash
+# macOS / Linux / Git Bash
+python -m pip install ./skills/science_skills_common
+```
+
+3. 重启 AI 终端或重新扫描 skills，使其加载全部技能。
+
+默认网络 profile 为 `china`，中国大陆用户开箱即用，无需额外配置。
+
+如遇异常，可先运行本地体检：
 
 ```powershell
 python tools/science_doctor.py
 ```
 
-可根据本地 Python 安装情况使用 `python`、`py` 或 `python3`。主要支持 Windows PowerShell，同时兼容 macOS / Linux / Git Bash。
-
-完整安装步骤参见 [docs/install-guide.md](docs/install-guide.md)。
+详细安装步骤与排障见 [docs/install-guide.md](docs/install-guide.md) 和 [docs/troubleshooting.md](docs/troubleshooting.md)。
 
 ---
 
@@ -74,41 +79,42 @@ python tools/science_doctor.py
 预览中文问题如何转成 PubMed 查询（不发起任何网络请求）：
 
 ```powershell
-python skills/pubmed_database/scripts/pubmed_api.py normalize --query "<您的中文生物医学问题>"
+python skills/pubmed_database/scripts/pubmed_api.py normalize --query "肺癌免疫治疗综述"
 ```
 
-预览 PDB 结构检索：
+预览 PDB 结构检索归一化：
 
 ```powershell
-python skills/pdb_database/scripts/pdb_query_normalizer.py --query "<您的中文结构生物学问题>"
+python skills/pdb_database/scripts/pdb_query_normalizer.py --query "人源蛋白酶晶体结构"
 ```
 
-工作流调用第三方数据库时，请在下游笔记和报告中**保留原始标识符**（PMID、DOI、PDB ID 等）—— 这是上游引用和署名的基础。
+工作流调用第三方数据库时，请在下游笔记和报告中**保留原始标识符**（PMID、DOI、PDB ID、UniProt Accession、CID、NCT ID 等）——这是上游引用和署名的基础。
 
 ---
 
 ## 网络 Profile
 
-Science Skills 把 API 访问和文件下载镜像分开管理。Profile 决定使用哪些镜像、哪种客户端行为。
+Science Skills 把 API 查询与大文件下载镜像分开管理，并采用 `base + overlay` 架构（位于 `config/network_profiles/`）。
 
 | Profile | 作用 |
 |---|---|
-| `china`（**内置默认值**） | 国内优化：API 查询仍走官方源，选定的大文件下载（如 PDB 坐标）走 PDBJ 等镜像；代理可见性诊断更严格。中国大陆用户开箱即用，无需任何配置。 |
-| `base` | 仅使用官方源，不做镜像覆盖。适合海外或畅通网络环境。需手动设置 `SCIENCE_NETWORK_PROFILE=base` 启用。 |
+| `china`（**内置默认值**） | 国内优化：API 查询优先官方源，选定大文件下载（如 PDB 坐标）使用 PDBJ 镜像，PubMed 支持 Europe PMC 备选回退，并配置国内 PyPI 镜像加速 `uv`。 |
+| `base` | 仅使用官方源，不做镜像覆盖。适合海外或畅通网络环境。通过 `SCIENCE_NETWORK_PROFILE=base` 启用。 |
+| `enterprise` | 企业/机构内网模板，可配合 `SCIENCE_NETWORK_PROFILE_DIR` 指向自定义私有地址配置。 |
 
-如需覆盖，设置环境变量。PowerShell：
+切换方式：
 
 ```powershell
+# PowerShell
 $env:SCIENCE_NETWORK_PROFILE = "base"
 ```
 
-macOS / Linux / Git Bash：
-
 ```bash
+# macOS / Linux / Git Bash
 export SCIENCE_NETWORK_PROFILE="base"
 ```
 
-第三个 profile `enterprise`（私有镜像、内网终点）仅在商业企业版中提供。
+详见 [config/network_profiles/README.md](config/network_profiles/README.md) 与 [docs/inventory/network-risk-matrix.md](docs/inventory/network-risk-matrix.md)。
 
 ---
 
@@ -116,15 +122,13 @@ export SCIENCE_NETWORK_PROFILE="base"
 
 代理配置是**可选的**。HTTP 客户端依次检查 `SCIENCE_PROXY`、`HTTPS_PROXY`、`HTTP_PROXY`。
 
-PowerShell：
-
 ```powershell
+# PowerShell
 $env:SCIENCE_PROXY = "http://127.0.0.1:7890"
 ```
 
-macOS / Linux / Git Bash：
-
 ```bash
+# macOS / Linux / Git Bash
 export SCIENCE_PROXY="http://127.0.0.1:7890"
 ```
 
@@ -134,67 +138,39 @@ export SCIENCE_PROXY="http://127.0.0.1:7890"
 
 ## Science Doctor 本地体检
 
-本地诊断工具，输出 Python / `uv` 版本、当前网络 profile、技能包状态、`.env` 存在性、代理配置状态、临时锁文件可写性，以及（可选）PubMed / PDB 连通性探测。
-
-仅本地：
+本地诊断工具，输出 Python / `uv` 版本、当前网络 profile、技能包元数据、`.env` 存在性、代理配置状态、临时锁文件可写性，以及（可选）PubMed / PDBJ 连通性探测。
 
 ```powershell
+# 仅本地检查（不访问网络）
 python tools/science_doctor.py --no-network
-```
 
-含网络探测：
-
-```powershell
+# 含网络探测
 python tools/science_doctor.py
 ```
 
-该工具**不读取 `.env` 内容**、**不打印任何密钥或代理值**。
-
----
-
-## 版本对比：免费 / Pro / 企业
-
-| 维度 | **免费版**（开源，本仓库） | **Pro 版**（商业） | **企业版**（商业） |
-|---|---|---|---|
-| 许可证 | Apache-2.0 | 商业 EULA | 商业合同 |
-| 适用对象 | 学生、个人科研者、试用评估 | 独立科研人员、课题组、小型实验室 | 高校、企业研发部门、研究机构 |
-| 技能覆盖 | PubMed、PDB + 公共组件 | + UniProt、AlphaFold、ChEMBL、PubChem、OpenAlex、EuropePMC、ClinVar、dbSNP、Ensembl、ClinicalTrials | Pro 全部技能 + 最广商业技能集 |
-| 中文查询归一化 | PubMed、PDB | 商业技能全覆盖 | 同 Pro + 自定义术语映射 |
-| 网络 Profile | `china`（默认）、`base` | `china`（默认）、`base` | `china`（默认）、`base`、`enterprise`（私有镜像 / 内网终点） |
-| Agent 适配器 | Codex / Claude Code / Cursor | Codex / Claude Code / Cursor | + Dify / LangGraph |
-| Science Doctor | ✅ | ✅ | ✅（含企业扩展） |
-| 技术支持 | 社区尽力（Issues / Discussions） | 邮件，约 72 小时响应 | 专属通道，约 24 小时响应 |
-| 更新服务 | 开源版本发布节奏 | 自购买起 12 个月内更新 | 合同期内持续更新 |
-| 客户专属包编号 | 无 | 每份授权唯一 | 每机构唯一，可管理子账号 |
-
-完整中英文对比与商业咨询入口：[docs/editions-comparison.md](docs/editions-comparison.md)。
+该工具**不读取 `.env` 内容**，**不打印任何密钥或代理值**。
 
 ---
 
 ## Agent 兼容性
 
-免费版包含以下适配器：
+仓库内置以下 5 类 Agent / 工作流适配声明：
 
-- **Codex** —— 见 `adapters/codex/`
-- **Claude Code** —— 见 `adapters/claude-code/`
-- **Cursor** —— 见 `adapters/cursor/`
+- **Codex** —— `adapters/codex/`
+- **Claude Code** —— `adapters/claude-code/`
+- **Cursor** —— `adapters/cursor/`
+- **Dify** —— `adapters/dify/`
+- **LangGraph** —— `adapters/langgraph/`
 
-每个适配器目录提供对应 Agent 的清单文件。技能本体是 Agent 无关的 Markdown + Python。
+技能本体为 Agent 无关的 Markdown + Python。
 
 ---
 
 ## 第三方数据库使用条款
 
-Science Skills 仅提供自动化工具，**不拥有**任何第三方数据库的内容版权。您在使用本工具访问任何数据库时，需自行遵守该数据库的使用条款、速率限制、账号政策、引用要求与商业使用限制。
+Science Skills 仅提供自动化工具，**不拥有**任何第三方数据库的内容版权。使用本工具访问数据库时，请自行遵守各数据源的使用条款、速率限制、账号政策、引用要求与使用限制。
 
-要点速查：
-
-| 数据源 | 匿名速率限制 | 备注 |
-|---|---|---|
-| NCBI / PubMed | 3 req/s | 配置 `NCBI_API_KEY` 可提升到 10 req/s；同一 Key 最多 3 个并发连接。 |
-| RCSB PDB | 无法律限制（CC0） | 出版物中按社区惯例引用 PDB ID。 |
-
-完整矩阵：[docs/inventory/data-source-license-matrix.md](docs/inventory/data-source-license-matrix.md)。
+完整数据源许可矩阵：[docs/inventory/data-source-license-matrix.md](docs/inventory/data-source-license-matrix.md)。
 
 **严禁**使用本工具绕过任何第三方速率限制或授权条款。
 
@@ -215,9 +191,9 @@ Science Skills 仅提供自动化工具，**不拥有**任何第三方数据库�
 
 ## 参与贡献
 
-欢迎提交 Issue 和 Pull Request。开发流程、代码风格与评审要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题报告见 [SECURITY.md](SECURITY.md)。
+欢迎提交 Issue 和 Pull Request。开发流程、测试命令与代码规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题报告见 [SECURITY.md](SECURITY.md)。
 
-如果本项目对您有帮助，欢迎 Star 让更多人看到。
+如果本项目对你有帮助，欢迎点个 Star 让更多人看到。
 
 ---
 
@@ -225,10 +201,8 @@ Science Skills 仅提供自动化工具，**不拥有**任何第三方数据库�
 
 [Apache License 2.0](LICENSE)。Copyright 2026 Jinxiao Wang。
 
-Apache-2.0 仅适用于本开源免费版。Pro 与企业版基于商业 EULA 单独授权，并通过本仓库**外**的渠道分发。
-
 ---
 
 ## 免责声明
 
-Science Skills 按"现状（AS IS）"提供，不附带任何形式的明示或暗示保证。作者不对因使用本软件而产生的任何直接或间接损害承担责任，包括但不限于科研数据丢失、第三方数据库账号暂停或业务中断。您自行承担使用本软件的全部风险。
+Science Skills 按"现状（AS IS）"提供，不附带任何形式的明示或暗示保证。作者不对因使用本软件而产生的任何直接或间接损害承担责任，包括但不限于科研数据丢失、第三方数据库账号暂停或业务中断。使用者自行承担使用本软件的全部风险。

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "encode_ccres_database",
+    "name": "encode-ccres-database",
+    "description": "Query the ENCODE Registry of cis-Regulatory Elements (cCREs) via the SCREEN GraphQL API, or make custom queries to the ENCODE Portal REST API for experiments and files (ChIP-seq peaks, etc.). Use when you want to query regulatory annotations or raw experimental data across human cell types.",
+    "path": "skills/encode_ccres_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/encode_ccres_database/scripts/encode_portal_api.py",
+      "skills/encode_ccres_database/scripts/screen_api.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "encode",
+        "official_api": "https://www.encodeproject.org",
+        "license_note": "遵守 ENCODE/SCREEN/Factorbook 数据使用和引用要求。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

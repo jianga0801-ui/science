@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "workflow_skill_creator",
+    "name": "workflow-skill-creator",
+    "description": "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that).",
+    "path": "skills/workflow_skill_creator"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/workflow_skill_creator/references/cli_script_template.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": false,
+    "sources": []
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

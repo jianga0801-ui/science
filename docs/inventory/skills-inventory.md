@@ -2,11 +2,11 @@
 
 本文件按当前仓库实际 SKILL.md 扫描结果维护。当前共有 **37 个**技能目录包含 SKILL.md。
 
-> 维护规则：技能数量、网络源和商业价值必须以仓库实际文件为准；不要硬编码旧版本数量。
+> 维护规则：技能数量、网络源和用途说明必须以仓库实际文件为准；不要硬编码旧版本数量。
 
 ## 技能网络依赖审计表
 
-| 技能目录 | Skill 名称 | 数据源 / API / 下载源 | 脚本依赖 | 是否联网 | 是否大文件下载 | 商业价值 |
+| 技能目录 | Skill 名称 | 数据源 / API / 下载源 | 脚本依赖 | 是否联网 | 是否大文件下载 | 核心用途 |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | <code>alphafold_database_fetch_and_analyze</code> | <code>alphafold-database-fetch-and-analyze</code> | <code>alphafold</code><br>API: <code>https://alphafold.ebi.ac.uk</code><br>Download: <code>https://alphafold.ebi.ac.uk/files/</code><br><code>uniprot</code><br><code>https://rest.uniprot.org</code> | <code>skills/alphafold_database_fetch_and_analyze/scripts/analyze_pae.py</code><br><code>skills/alphafold_database_fetch_and_analyze/scripts/analyze_plddt.py</code><br><code>skills/alphafold_database_fetch_and_analyze/scripts/fetch_structure.py</code> | 是 | 是 | 蛋白结构预测结果下载、质量评估与结构文件获取 |
 | <code>alphagenome_single_variant_analysis</code> | <code>alphagenome-single-variant-analysis</code> | <code>alphagenome</code><br>API: <code>https://deepmind.google.com/science/alphagenome/</code><br>Download: <code>https://storage.googleapis.com/alphagenome/reference/gencode/</code> | <code>skills/alphagenome_single_variant_analysis/scripts/analyze_ism.py</code><br><code>skills/alphagenome_single_variant_analysis/scripts/generate_ontology_mapping.py</code><br><code>skills/alphagenome_single_variant_analysis/scripts/interpret_splicing.py</code><br><code>skills/alphagenome_single_variant_analysis/scripts/lookup_gene_info.py</code><br><code>skills/alphagenome_single_variant_analysis/scripts/resolve_ontology_terms.py</code><br><code>skills/alphagenome_single_variant_analysis/scripts/visualize_genome_tracks.py</code><br><code>skills/alphagenome_single_variant_analysis/scripts/visualize_variant_effects.py</code> | 是 | 是 | 单变异调控效应分析与报告生成 |

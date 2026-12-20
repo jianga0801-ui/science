@@ -1,6 +1,6 @@
 # 技能包网络可用性与风险矩阵 (Network Risk Matrix)
 
-为了向国内科研用户交付高可用性的数据库辅助能力，本文件对 `science-skills` 所依赖的主要外部网络域名进行了国内直连可用性、延迟风险、限流与阻断风险的评估，并提供了网络 profile 优化对策。
+为了向国内科研用户和内网环境提供高可用性的数据库辅助能力，本文件对 `science-skills` 所依赖的所有主要外部网络域名进行了国内直连可用性、延迟风险、限流与阻断风险评估，并提供了网络 profile 优化对策。
 
 ---
 
@@ -26,14 +26,15 @@
 
 ## 2. 三大推荐网络配置 Profile 详述
 
-为了消除上述网络可用性风险，本项目支持通过环境变量 `SCIENCE_NETWORK_PROFILE` 激活针对性的优化配置文件。开源免费版交付的是**预合并后**的完整 profile 文件：
+为了消除上述网络可用性风险，本产品支持通过环境变量 `SCIENCE_NETWORK_PROFILE` 激活针对性的优化配置文件。配置文件采用 **base + overlay** 架构（详见 `config/network_profiles/README.md`）：
 
-- `base.json`：仅使用各数据源的官方地址，无镜像覆盖。
-- `china.json`：在 base 之上叠加国内优化（PDBJ 镜像、Europe PMC fallback、清华 PyPI 镜像）。
+- `base.json`：定义所有数据源的官方地址、镜像、备选源和许可证备注。
+- `china.overlay.json`：仅包含国内优化差异（PDBJ 镜像、Europe PMC fallback、清华 PyPI 镜像），通过 `tools/merge_profiles.py` 合并到 base 上生成完整的 `china.json`。
+- `enterprise.overlay.json`：企业/机构内网模板，通配覆盖所有源为自定义策略，实际私有地址可通过 `SCIENCE_NETWORK_PROFILE_DIR` 注入。
 
-默认 profile 为 `china`，普通用户无需手动设置 `SCIENCE_NETWORK_PROFILE`。`enterprise` profile 仅在商业企业版中提供，本仓库不含。
+默认 profile 为 `china`，普通用户无需手动设置 `SCIENCE_NETWORK_PROFILE`。
 
-### 2.1 `base` (官方源 Profile)
+### 2.1 `base` (官方源优先 Profile)
 - **适用场景**：海外科研机构、香港/澳门等能直接连通全球学术网 of 科研用户。
 - **机制**：
   - 优先调用各个数据库 of 官方主服务器（如 `rcsb.org`, `ebi.ac.uk` 等）。
@@ -46,9 +47,11 @@
   - **优雅重试与指数退避**：对于 `ncbi.nlm.nih.gov` 等易受出口路由波动干扰 of 域名，HTTP 客户端自动开启 QPS 平滑退避（Backoff），最大重试次数根据系统底层代码默认配置设定为 **7 次**（提供极高 of 出口闪断容忍度），确保请求不易因瞬间抖动而报错崩溃。
   - **自动注入身份**：通过 `OPENALEX_MAILTO` 自动为 OpenAlex 注入用于 Polite 通道的 `mailto` 信息，提升访问优先级。
 
-### 2.3 `enterprise` Profile（仅商业企业版）
-
-`enterprise` profile（企业私有化隔离）仅在商业企业版中提供，**本开源仓库不含**。其设计目标是在高安全等级的制药企业内网或完全断网的私有化部署环境中，将所有外部 API 重定向至企业内网架设的本地私有镜像。详见 [editions-comparison.md](../editions-comparison.md)。
+### 2.3 `enterprise` (企业私有化隔离 Profile)
+- **适用场景**：高安全等级 of 制药企业内网、完全断网 of 私有化部署环境。
+- **机制**：
+  - 将所有外部 API 重定向至企业内网架设 of 本地私有镜像（如私有 Ensembl 数据库、私有 UniProt TSV 缓存等）。
+  - 彻底阻断任何主动 of 外部 Internet 请求，完全规避网络资产泄漏与敏感数据上传风险。
 
 ---
 

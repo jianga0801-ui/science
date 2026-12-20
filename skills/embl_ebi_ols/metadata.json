@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "embl_ebi_ols",
+    "name": "embl-ebi-ols",
+    "description": "Query and search the EMBL-EBI Ontology Lookup Service (OLS) for biomedical ontology terms, definitions, and hierarchies across 250+ ontologies (e.g., GO, DOID, HP). Use when the user asks to search for terms, retrieve details, navigate hierarchies (parents, children, ancestors), look up properties and individuals, get autocomplete suggestions, or access ontology metadata and statistics.",
+    "path": "skills/embl_ebi_ols"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/embl_ebi_ols/scripts/get_individual.py",
+      "skills/embl_ebi_ols/scripts/get_ontology.py",
+      "skills/embl_ebi_ols/scripts/get_property.py",
+      "skills/embl_ebi_ols/scripts/get_stats.py",
+      "skills/embl_ebi_ols/scripts/get_term.py",
+      "skills/embl_ebi_ols/scripts/ols_utils.py",
+      "skills/embl_ebi_ols/scripts/search_ols.py",
+      "skills/embl_ebi_ols/scripts/suggest_ols.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "ebi_ols",
+        "official_api": "https://www.ebi.ac.uk/ols4/api",
+        "license_note": "遵守 EMBL-EBI OLS 与具体本体许可证，保留 ontology term IRI。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

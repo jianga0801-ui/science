@@ -26,12 +26,14 @@ jobs:
       - name: Show Python version
         run: python --version
 
+      - name: Compile Python sources
+        run: python -m compileall -q skills tools tests
+
       - name: Run repository sanity check
         run: python tools/release_check.py
 
       - name: Run local diagnostic (no network)
         run: python tools/science_doctor.py --no-network
 
-      - name: Run tests
-        if: hashFiles('tests/**/*.py') != ''
-        run: python -m pytest tests/ -v
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

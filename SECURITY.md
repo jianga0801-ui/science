@@ -2,13 +2,12 @@
 
 ## Supported versions
 
-This open-source Free edition is on the 0.x release line. Only the latest
-0.x release receives security fixes.
+Only the latest release receives security fixes.
 
 | Version | Supported |
 |---------|-----------|
-| 0.1.x   | ✅        |
-| < 0.1   | ❌        |
+| 1.0.x   | ✅        |
+| < 1.0   | ❌        |
 
 ## Reporting a vulnerability
 
@@ -38,9 +37,6 @@ You can expect:
 ## Out of scope
 
 - Vulnerabilities in upstream third-party scientific databases
-  (NCBI / PubMed, RCSB PDB, etc.) — report directly to the operators.
-- Vulnerabilities in the commercial Pro / Enterprise editions are
-  handled outside this repository; contact the commercial channel
-  documented in `docs/editions-comparison.md`.
+  (NCBI / PubMed, RCSB PDB, UniProt, etc.) — report directly to the operators.
 - Issues that require physical access to the user's machine without any
   remote vector.

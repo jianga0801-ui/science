@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "chembl_database",
+    "name": "chembl-database",
+    "description": "Query the ChEMBL database for bioactive molecules, drug targets, bioactivity data, approved drugs, and chemical structures. Use when the user asks about compounds, targets, IC50/Ki values, drug mechanisms, or structure searches.",
+    "path": "skills/chembl_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/chembl_database/scripts/chembl_api.py",
+      "skills/chembl_database/scripts/chembl_query_normalizer.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "chembl",
+        "official_api": "https://www.ebi.ac.uk/chembl/api/data",
+        "license_note": "遵守 ChEMBL/EMBL-EBI 使用条款，注意第三方化合物数据来源。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

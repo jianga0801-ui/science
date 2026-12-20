@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "openfda_database",
+    "name": "openfda-database",
+    "description": "Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. Use for FDA adverse events, recalls, labeling, approvals, shortages, 510(k) clearances, NDC lookups, and any FDA safety or regulatory data query across all 28 API endpoints.",
+    "path": "skills/openfda_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/openfda_database/scripts/openfda_query.py",
+      "skills/openfda_database/scripts/openfda_query_normalizer.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "openfda",
+        "official_api": "https://api.fda.gov",
+        "license_note": "遵守 openFDA 使用政策，注意 FDA 数据免责声明。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

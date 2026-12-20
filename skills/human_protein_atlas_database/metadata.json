@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "human_protein_atlas_database",
+    "name": "human-protein-atlas-database",
+    "description": "Use when you want to retrieve semi-quantitative protein expression and spatial localisation data from the Human Protein Atlas (HPA).",
+    "path": "skills/human_protein_atlas_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/human_protein_atlas_database/scripts/hpa_cli.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "hpa",
+        "official_api": "https://www.proteinatlas.org/api",
+        "license_note": "遵守 Human Protein Atlas 许可和署名要求。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

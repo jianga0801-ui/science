@@ -1,17 +1,11 @@
 {
   "schema_version": "1.0",
   "package_id": "science-skills",
-  "commercial_derivative": false,
   "skill": {
     "directory": "pubmed_database",
     "name": "pubmed-database",
     "description": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or genes. Verify medical spelling, match raw citations, and cache result sets for bulk processing. Interfaces NCBI E-utilities and PMC BioC APIs.",
     "path": "skills/pubmed_database"
-  },
-  "distribution": {
-    "default_tier": "free",
-    "free_eligible": true,
-    "enterprise_configurable": true
   },
   "implementation": {
     "scripts": [

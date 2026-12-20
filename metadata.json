@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "product_id": "science-skills",
   "package_id": "science-skills",
-  "current_edition": "free",
+  "current_edition": "open-source",
   "package_manifest": "config/package_manifest.json",
   "license": "Apache-2.0",
   "compliance": {

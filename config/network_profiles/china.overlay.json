@@ -1,0 +1,32 @@
+{
+  "profile": "china",
+  "description": "国内网络优化。API 查询仍优先官方源，大文件下载仅使用明确声明的镜像。",
+  "pypi": {
+    "index_url": "https://pypi.tuna.tsinghua.edu.cn/simple",
+    "extra_index_urls": [
+      "https://mirrors.aliyun.com/pypi/simple/"
+    ]
+  },
+  "source_overrides": {
+    "pdb": {
+      "mirrors": [
+        {
+          "source_prefix": "https://files.rcsb.org/download/",
+          "mirror_prefix": "https://data.pdbj.org/pub/pdb/data/structures/divided/",
+          "usage": "download_only",
+          "transformer": "pdbj_divided_structure"
+        },
+        {
+          "source_prefix": "https://files-beta.rcsb.org/pub/wwpdb/pdb/data/entries/",
+          "mirror_prefix": "https://data.pdbj.org/pub/pdb/data/structures/divided/",
+          "usage": "download_only",
+          "transformer": "pdbj_divided_structure"
+        }
+      ],
+      "strategy": "mirror_for_download_only"
+    },
+    "pubmed": {
+      "strategy": "fallback_to_europepmc_on_failure"
+    }
+  }
+}

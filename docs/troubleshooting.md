@@ -228,7 +228,7 @@ python tools/science_doctor.py
 **症状**: `science_doctor.py` 报告中 `checks.pdb_download_mirror.status` 为 `"fail"`，提示 URL 为 `https://data.pdbj.org/pub/pdb/data/structures/divided/mmCIF/cb/1cbs.cif.gz`。下载 PDB 结构文件时超时或 404。
 
 **原因**:
-- **default profile**: 使用 RCSB PDB 官方下载 (`https://files.rcsb.org/download/`)，国内访问可能慢或不稳定。
+- **base profile**: 使用 RCSB PDB 官方下载 (`https://files.rcsb.org/download/`)，国内访问可能慢或不稳定。
 - **china profile**: 使用大阪大学 PDBJ 镜像 (`https://data.pdbj.org/`)，通常国内速度更好，但因网络波动仍可能短暂不可达。
 
 **解决方案**:
@@ -341,7 +341,12 @@ UniProt 目前没有内置镜像支持。解决方法：
 
 3. 如果使用的是公司内网代理且代理做了 HTTPS 拦截：
    - 联系 IT 部门获取代理的 CA 证书并安装到系统信任根证书存储中。
-   - 开源免费版仅含 `china`（默认）与 `base` 两个 profile；如果需要私有镜像 / 内网终点的 `enterprise` profile，请查看 [editions-comparison.md](editions-comparison.md) 中的企业版说明。也可以通过 `SCIENCE_NETWORK_PROFILE_DIR` 指向本地自定义 profile 目录。
+   - 此类环境下建议使用 `enterprise` 网络 profile 定制配置：
+
+     ```powershell
+     $env:SCIENCE_NETWORK_PROFILE="enterprise"
+     $env:SCIENCE_NETWORK_PROFILE_DIR="path/to/custom/profiles"
+     ```
 
 ---
 
@@ -354,7 +359,7 @@ python tools/science_doctor.py
 ```
 
 JSON 输出中：
-- `checks.network_profile.profile` — 当前激活的 profile 名称（默认 `china`；可选 `base`）。`enterprise` 仅在商业企业版中提供。
+- `checks.network_profile.profile` — 当前激活的 profile 名称（默认 `china`；可选 `base`、`enterprise`）。
 - `checks.network_profile.sources` — 当前 profile 中已配置的数据源列表（如 `["alphafold", "chembl", "openalex", "pdb", "pubmed", "..."]`）。
 
 若 `status` 为 `"fail"`，检查：
@@ -413,13 +418,13 @@ ModuleNotFoundError: No module named 'science_skills.science_skills_common'
 
 **解决方案**:
 
-1. 普通用户请在交付包根目录安装内置本地包：
+1. 请在仓库根目录安装内置本地包：
 
    ```powershell
    python -m pip install .\skills\science_skills_common
    ```
 
-   如果供应商另行提供私有 PyPI 源或预构建 wheel，请以交付说明中的私有源命令为准。仅开发者在本仓库内调试源码时使用 editable 模式：`python -m pip install -e .\skills\science_skills_common`。该包使用 `pyproject.toml` + `hatchling` 构建，确保 pip 版本 >= 21.3。
+   如需边开发边调试，可使用 editable 模式：`python -m pip install -e .\skills\science_skills_common`。该包使用 `pyproject.toml` + `hatchling` 构建，确保 pip 版本 >= 21.3。
 
 2. 验证安装：
 
@@ -427,7 +432,7 @@ ModuleNotFoundError: No module named 'science_skills.science_skills_common'
    pip show science-skills-common
    ```
 
-   输出应显示 `Location:` 指向你的 site-packages 目录及包版本 `1.2.0`。
+   输出应显示 `Location:` 指向你的 site-packages 目录及包版本。
 
 3. 确认 Python 解释器与 pip 属于同一环境：
 
@@ -753,7 +758,7 @@ python tools/science_doctor.py --auto-heal
 **症状**: 下载 `.cif.gz` 文件时超时、404 或文件损坏。
 
 **原因**:
-- **default profile**: 从 RCSB PDB (`files.rcsb.org`) 直接下载，国内可能慢。
+- **base profile**: 从 RCSB PDB (`files.rcsb.org`) 直接下载，国内可能慢。
 - **china profile**: 通过 PDBJ 镜像下载，路径转换可能失败（如非标准 PDB ID 格式）。
 - 大文件（如完整的 mmCIF 数据集）下载可能超过默认 60 秒超时。
 
@@ -955,21 +960,21 @@ Science Skills 的 `HttpClient` 会解析该头部并自动施加背压延迟（
 
 | 变量名 | 用途 | 可选值 |
 |--------|------|--------|
-| `SCIENCE_NETWORK_PROFILE` | 激活的网络策略 profile | `china`（国内优化，默认）、`base`（仅官方源）。`enterprise`（企业内网）仅在商业企业版中提供。默认值为 `china` |
+| `SCIENCE_NETWORK_PROFILE` | 激活的网络策略 profile | `base`（仅官方源）、`china`（国内优化，默认）、`enterprise`（企业内网）。默认值为 `china` |
 | `SCIENCE_PROXY` | 专属 HTTP(S) 代理地址 | `http://127.0.0.1:7890` |
 | `SCIENCE_NETWORK_PROFILE_DIR` | 自定义 profile 文件目录 | 绝对路径，如 `/opt/profiles` |
 | `SCIENCE_SKILLS_USER_AGENT` | 自定义 HTTP User-Agent 头 | 任意字符串 |
 
 ### 网络 Profile 文件位置
 
-开源免费版交付的是**预合并后的**完整 profile 文件 `config/network_profiles/default.json` 与 `china.json`。运行时直接读取这些 JSON，不再涉及 overlay 合并。商业版构建链路使用 base + overlay 架构（base.json + `<profile>.overlay.json`），但这部分不在开源仓内。
+本项目使用 **base + overlay** 架构：`config/network_profiles/base.json` 定义所有数据源的官方地址，`china.overlay.json` 和 `enterprise.overlay.json` 仅包含差异覆盖。可使用 `python tools/merge_profiles.py` 将 overlay 合并到 base 上，生成完整的 `{profile_name}.json`。
 
 运行时加载优先级为：
 1. `SCIENCE_NETWORK_PROFILE_DIR` 指定的目录（如果设置了该环境变量）。
 2. 包内资源 `skills/science_skills_common/network_profiles/`（预合并的完整 JSON）。
 3. 项目根目录 `config/network_profiles/`（作为 fallback）。
 
-注意：运行时只读取合并后的 `{name}.json`，不读取 `.overlay.json` 文件。`config/network_profiles/archive/` 中保留了旧版完整 profile 文件供历史参考，不再用于运行时。
+注意：运行时只读取合并后的 `{name}.json`，不读取 `.overlay.json` 文件。
 
 ### 诊断工具网络探测细节
 
@@ -984,7 +989,7 @@ Science Skills 的 `HttpClient` 会解析该头部并自动施加背压延迟（
 python tools/science_doctor.py > doctor_report.json 2>&1
 ```
 
-然后在 GitHub 上提交 Issue 并附上 `doctor_report.json`（报告不包含密钥或代理地址值）。
+然后将 `doctor_report.json` 附在 GitHub Issue 中反馈（报告不包含密钥或代理地址值）。
 
 ---
 

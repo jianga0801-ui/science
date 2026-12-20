@@ -1,9 +1,7 @@
-# Science Skills 安装指南（开源免费版）
+# Science Skills 安装指南
 
-**版本**: 0.1.0
-**许可**: Apache License 2.0（详见 `LICENSE`）
-
-> 本文是开源免费版的安装指南。商业 Pro / 企业版的安装与配置流程不同，且不通过本仓库分发，详见 [editions-comparison.md](editions-comparison.md)。
+**版本**: 1.0.0
+**许可证**: Apache License 2.0（详见 `LICENSE` 与 `NOTICE`）
 
 ---
 
@@ -37,7 +35,7 @@
 | 软件 | 最低版本 | 用途 |
 |------|---------|------|
 | Python | 3.10+ | 运行核心脚本与诊断工具 |
-| pip | 随 Python 自带 | 从交付包本地目录安装 `science-skills-common` 共享库；如 `pip` 命令不可用，请改用 `python -m pip` |
+| pip | 随 Python 自带 | 从仓库本地目录安装 `science-skills-common` 共享库；如 `pip` 命令不可用，请改用 `python -m pip` |
 | uv | 最新版（自动安装） | Python 包管理器，用于科学数据库客户端依赖 |
 
 ### 磁盘空间
@@ -55,7 +53,7 @@
 
 ### 第一步：部署技能文件
 
-将产品包内的 `skills` 文件夹复制到 Agent 技能的安装目录：
+将仓库内的 `skills` 文件夹复制到 Agent 技能的安装目录：
 
 **Windows（PowerShell）**:
 ```powershell
@@ -71,7 +69,7 @@ cp -r ./skills ~/.agents/skills/
 
 ### 第二步：安装 Python 依赖
 
-科学数据库客户端依赖通过 `pip` 从交付包内置源码安装。打开终端，进入交付包根目录（能看到 `skills/` 和 `tools/` 的目录）后执行：
+科学数据库客户端依赖通过 `pip` 从仓库内置源码安装。打开终端，进入仓库根目录（能看到 `skills/` 和 `tools/` 的目录）后执行：
 
 ```powershell
 # Windows PowerShell / CMD
@@ -83,16 +81,16 @@ python -m pip install .\skills\science_skills_common
 python -m pip install ./skills/science_skills_common
 ```
 
-> 如果供应商另行提供私有 PyPI 源或预构建 wheel，请以交付说明中的私有源命令为准；默认交付包不假设 `science-skills-common` 已发布到公开 PyPI。
+> 如内网环境配置了私有 PyPI 源或本地 wheel，可按内网镜像命令安装；默认仓库不假设 `science-skills-common` 已发布到公开 PyPI。
 
-> **uv 包管理器**: 本项目使用 `uv` 管理各科学技能的独立依赖。首次使用时会自动检测本地 `uv` 安装状态：
+> **uv 包管理器**: 本产品使用 `uv` 管理各科学技能的独立依赖。首次使用时会自动检测本地 `uv` 安装状态：
 > - 若已安装：直接使用，无需额外操作。
 > - 若未安装：诊断工具在使用 `--auto-heal` 参数时会自动通过 `python -m pip install uv` 安装（国内网络下自动使用清华 PyPI 镜像加速）。
 > - 您也可以手动执行 `python -m pip install uv` 进行安装。
 
 ### 完成
 
-以上两步完成后，**重启终端或重新扫描 skills**即可使用。本项目默认启用面向国内用户的 `china` 网络 Profile，普通用户无需手动设置网络策略。
+以上两步完成后，**重启终端或重新扫描 skills**即可使用。本产品默认启用面向国内用户的 `china` 网络 Profile，普通用户无需手动设置网络策略。
 
 ### （可选）故障排查
 
@@ -116,11 +114,11 @@ python tools/science_doctor.py --no-network
 
 ## 3. 环境变量配置
 
-普通用户通常不需要设置环境变量。本项目内置默认网络策略为 `china`；以下变量用于技术用户、企业内网或故障排查时覆盖默认行为：
+普通用户通常不需要设置环境变量。本产品内置默认网络策略为 `china`；以下变量用于技术用户、企业内网或故障排查时覆盖默认行为：
 
 | 环境变量 | 说明 | 可选值 | 默认值 |
 |---------|------|--------|--------|
-| `SCIENCE_NETWORK_PROFILE` | 网络策略 Profile | `china`（默认）/ `base`（`enterprise` 仅在商业企业版中提供） | `china` |
+| `SCIENCE_NETWORK_PROFILE` | 网络策略 Profile | `base` / `china` / `enterprise` | `china` |
 | `SCIENCE_PROXY` | 可选专属代理地址 | HTTP(S) 代理 URL（如 `http://127.0.0.1:7890`） | 空（自动检测系统代理或直连） |
 | `SCIENCE_NETWORK_PROFILE_DIR` | 自定义 Profile 目录 | 本地目录绝对路径 | 项目内置目录 |
 
@@ -130,7 +128,7 @@ python tools/science_doctor.py --no-network
 
 **Windows PowerShell**:
 ```powershell
-# 如需回到官方源优先策略，可显式指定 default
+# 如需回到官方源优先策略，可显式指定 base
 $env:SCIENCE_NETWORK_PROFILE="base"
 
 # 如需指定 Science Skills 专用代理，可选配置
@@ -179,7 +177,7 @@ source ~/.zshrc
 
 ## 4. 国内网络优化
 
-由于国内直连访问国际学术数据库（如 RCSB PDB、NCBI PubMed、UniProt 等）易受国际出口网络波动影响，本项目提供了一套完整的国内网络优化方案。
+由于国内直连访问国际学术数据库（如 RCSB PDB、NCBI PubMed、UniProt 等）易受国际出口网络波动影响，本产品提供了一套完整的国内网络优化方案。
 
 ### 4.1 内置默认国内网络 Profile
 
@@ -193,7 +191,7 @@ source ~/.zshrc
 
 ### 4.2 可选代理加速
 
-如果本地已有学术上网代理（如 Clash、V2Ray 等），可将代理地址配置给本项目。代理属于高级排障选项，不是普通用户的必填安装步骤：
+如果本地已有学术上网代理（如 Clash、V2Ray 等），可将代理地址配置给本产品。代理属于高级排障选项，不是普通用户的必填安装步骤：
 
 ```powershell
 # Windows PowerShell（请替换为您的实际端口）
@@ -408,7 +406,7 @@ python tools/science_doctor.py
 
 ## 7. 卸载
 
-卸载本项目只需删除技能文件夹。
+卸载本产品只需删除技能文件夹。
 
 ### 7.1 删除技能文件
 
@@ -441,7 +439,7 @@ python -m pip uninstall science-skills-common
 
 ### 7.3 （可选）清除项目文件
 
-删除产品包根目录即可。
+删除本地仓库根目录即可。
 
 ---
 
@@ -509,14 +507,18 @@ pip install uv -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 ### Q5: 企业内网环境如何配置
 
-开源免费版**不**包含 `enterprise` profile。企业用户若需要私有镜像 / 内网终点 / 子账号管理，请查看 [editions-comparison.md](editions-comparison.md) 中的企业版说明。
+**方案**:
+1. 设置网络 Profile 为 `enterprise`：
+   ```powershell
+   $env:SCIENCE_NETWORK_PROFILE="enterprise"
+   ```
+2. 将企业定制的 Profile 文件（由管理员提供）放置在本地目录。
+3. 通过 `SCIENCE_NETWORK_PROFILE_DIR` 指定该目录：
+   ```powershell
+   $env:SCIENCE_NETWORK_PROFILE_DIR="D:\company-configs\network_profiles"
+   ```
 
-如果只是想用自定义的 profile 文件（不依赖商业企业版），可通过 `SCIENCE_NETWORK_PROFILE_DIR` 指向本地目录：
-
-```powershell
-$env:SCIENCE_NETWORK_PROFILE_DIR="D:\my-network-profiles"
-$env:SCIENCE_NETWORK_PROFILE="base"   # 或保持 china
-```
+> `enterprise` 模板默认不内置具体私有地址，可按需复制模板并在本地目录中填写内网镜像或代理地址。
 
 ### Q6: 如何确认当前生效的网络 Profile
 

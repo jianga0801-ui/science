@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "ensembl_database",
+    "name": "ensembl-database",
+    "description": "Query the Ensembl database to resolve gene, transcript, and protein IDs, fetch genomic or protein sequences, retrieve gene structures (exons), and get variant consequence and effect predictions (VEP). Use this skill as a primary ID translator, genomic sequence database and variant effect prediction tool.",
+    "path": "skills/ensembl_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/ensembl_database/scripts/ensembl_api.py",
+      "skills/ensembl_database/scripts/ensembl_query_normalizer.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "ensembl",
+        "official_api": "https://rest.ensembl.org",
+        "license_note": "遵守 Ensembl REST 使用政策，保留 ENSG/ENST/ENSP 和 assembly 信息。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "literature_search_arxiv",
+    "name": "literature-search-arxiv",
+    "description": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs.",
+    "path": "skills/literature_search_arxiv"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/literature_search_arxiv/scripts/download_paper_source.py",
+      "skills/literature_search_arxiv/scripts/download_paper.py",
+      "skills/literature_search_arxiv/scripts/search_arxiv.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "arxiv",
+        "official_api": "http://export.arxiv.org/api/query",
+        "license_note": "遵守 arXiv API 使用政策和论文原始许可证。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

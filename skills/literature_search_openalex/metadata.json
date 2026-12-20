@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "literature_search_openalex",
+    "name": "literature-search-openalex",
+    "description": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publications, aggregating bibliometric data (citation counts, h-index, impact factor), exploring the research taxonomies, or performing DOI lookups.",
+    "path": "skills/literature_search_openalex"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/literature_search_openalex/scripts/openalex_cli.py",
+      "skills/literature_search_openalex/scripts/openalex_query_normalizer.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "openalex",
+        "official_api": "https://api.openalex.org",
+        "license_note": "遵守 OpenAlex CC0 许可、Polite Pool mailto 要求和 API Key 使用条款。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "ucsc_conservation_and_tfbs",
+    "name": "ucsc-conservation-and-tfbs",
+    "description": "Fetch Evolutionary Conservation scores (phyloP, phastCons) and Transcription Factor Binding Sites (TFBS) from the UCSC Genome Browser. Use when analyzing whether genomic variants or regions are evolutionarily conserved, functionally important, or bounded by TF regulators across major projects (ENCODE, JASPAR, ReMap).",
+    "path": "skills/ucsc_conservation_and_tfbs"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/ucsc_conservation_and_tfbs/scripts/get_conservation.py",
+      "skills/ucsc_conservation_and_tfbs/scripts/get_tfbs.py",
+      "skills/ucsc_conservation_and_tfbs/scripts/list_tracks.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "ucsc",
+        "official_api": "https://api.genome.ucsc.edu",
+        "license_note": "遵守 UCSC Genome Browser 使用条件，保留 genome/db 和 track 信息。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

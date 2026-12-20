@@ -1,0 +1,7 @@
+{
+  "adapter_id": "dify",
+  "display_name": "Dify",
+  "entrypoint": "README.md",
+  "copies_business_logic": false,
+  "notes": "Map selected scripts into Dify tools while preserving package metadata and database compliance notices."
+}

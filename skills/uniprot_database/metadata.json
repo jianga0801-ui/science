@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "uniprot_database",
+    "name": "uniprot-database",
+    "description": "Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. Use when searching for proteins, mapping identifiers, or retrieving functional annotations and publications. Don't use for sequence alignment, protein folding, or sequence similarity search (use specialized skills for those tasks).",
+    "path": "skills/uniprot_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/uniprot_database/scripts/uniprot_query_normalizer.py",
+      "skills/uniprot_database/scripts/uniprot_tools.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "uniprot",
+        "official_api": "https://rest.uniprot.org",
+        "license_note": "遵守 UniProt 使用条款并保留 accession 等标识。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

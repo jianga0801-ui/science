@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "dbsnp_database",
+    "name": "dbsnp-database",
+    "description": "Use when you want to look up, map, and search for short genetic variants (SNPs, indels) in NCBI's dbSNP database. Resolves between rsIDs, genomic coordinates in VCF format, and HGVS strings. For an rsID, returns variant type, gene associations, clinical significance, allele frequencies, and genomic coordinates (GRCh38).",
+    "path": "skills/dbsnp_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/dbsnp_database/scripts/dbsnp_cli.py",
+      "skills/dbsnp_database/scripts/dbsnp_query_normalizer.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "dbsnp",
+        "official_api": "https://api.ncbi.nlm.nih.gov/variation/v0/",
+        "license_note": "遵守 NCBI/dbSNP 使用政策，保留 rsID 与基因组版本。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

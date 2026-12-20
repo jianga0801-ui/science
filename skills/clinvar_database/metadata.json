@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "clinvar_database",
+    "name": "clinvar-database",
+    "description": "Use when needing clinical significance, pathogenicity classifications (e.g., Pathogenic, Benign, VUS), clinical evidence rationales, or finding \"hard positive\" benchmark controls for human genomic variants.",
+    "path": "skills/clinvar_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/clinvar_database/scripts/clinvar_api.py",
+      "skills/clinvar_database/scripts/clinvar_query_normalizer.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "clinvar",
+        "official_api": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+        "license_note": "遵守 NCBI/ClinVar 使用政策，保留 Variation ID、RCV/VCV/HGVS 标识。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

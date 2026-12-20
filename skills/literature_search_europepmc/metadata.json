@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "literature_search_europepmc",
+    "name": "literature-search-europepmc",
+    "description": "Search Europe PMC for scientific literature and download open-access full texts and PDFs. Retrieve full-text XML/plain text by PMCID, get citation lists and bibliography.",
+    "path": "skills/literature_search_europepmc"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/literature_search_europepmc/scripts/europepmc_api.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "europepmc",
+        "official_api": "https://www.ebi.ac.uk/europepmc/webservices/rest/",
+        "license_note": "遵守 Europe PMC 使用条款；全文许可因论文而异。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

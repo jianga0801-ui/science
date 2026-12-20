@@ -1,14 +1,12 @@
 name: Feature request
-description: Propose a change or enhancement to the open-source Free edition
+description: Propose a change, new skill, or enhancement to Science Skills
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Please confirm the proposal fits the Free edition's scope before
-        submitting. New skills for commercial-edition domains (UniProt,
-        AlphaFold, ChEMBL, PubChem, OpenAlex, EuropePMC, ClinVar, dbSNP,
-        Ensembl, ClinicalTrials, etc.) are out of scope — see CONTRIBUTING.md.
+        Thanks for proposing an improvement! Please describe the problem and
+        your suggested approach below.
   - type: textarea
     id: problem
     attributes:
@@ -30,9 +28,7 @@ body:
   - type: checkboxes
     id: scope
     attributes:
-      label: Scope confirmation
+      label: Compliance confirmation
       options:
-        - label: This proposal does not duplicate Pro / Enterprise edition features.
-          required: true
         - label: This proposal does not bypass third-party database rate limits or licensing.
           required: true

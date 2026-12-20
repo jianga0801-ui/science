@@ -1,0 +1,170 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Downloads a paper from arXiv given its ID.
+
+This script allows downloading arXiv papers in either PDF or HTML format
+and saving them to a specified output file path.
+"""
+
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#   "science-skills-common",
+# ]
+# [tool.uv.sources]
+# science-skills-common = { path = "../../science_skills_common" }
+# ///
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+
+import pathlib
+
+try:
+  from science_skills.science_skills_common import http_client
+except ModuleNotFoundError:
+  _repo_root = str(pathlib.Path(__file__).resolve().parents[3])
+  sys.path.insert(0, _repo_root)
+  try:
+    from skills.science_skills_common import http_client
+  finally:
+    if sys.path and sys.path[0] == _repo_root:
+      sys.path.pop(0)
+
+try:
+  from science_skills.science_skills_common.errors import (
+      SkillError,
+      NetworkError,
+      QueryError,
+      RateLimitError,
+      DataSourceError,
+      skill_error_to_dict,
+  )
+except ModuleNotFoundError:
+  import pathlib as _pathlib
+  _err_path = str(_pathlib.Path(__file__).resolve().parents[3])
+  sys.path.insert(0, _err_path)
+  try:
+    from skills.science_skills_common.errors import (
+        SkillError,
+        NetworkError,
+        QueryError,
+        RateLimitError,
+        DataSourceError,
+        skill_error_to_dict,
+    )
+  finally:
+    if sys.path and sys.path[0] == _err_path:
+      sys.path.pop(0)
+
+
+_CLIENT = http_client.HttpClient("https://arxiv.org/", qps=1.0 / 3.0)
+
+
+def parse_args() -> argparse.Namespace:
+  """Parses command-line arguments for the download script.
+
+  Returns:
+    argparse.Namespace: An object containing the parsed arguments.
+  """
+  parser = argparse.ArgumentParser(
+      description="Download paper from arXiv (PDF or HTML)"
+  )
+  parser.add_argument(
+      "--id", type=str, required=True, help="arXiv ID (e.g., 2305.10601)"
+  )
+  parser.add_argument(
+      "--format",
+      type=str,
+      choices=["pdf", "html"],
+      required=True,
+      help="Download format",
+  )
+  parser.add_argument(
+      "--output", type=str, required=True, help="Output file path"
+  )
+  return parser.parse_args()
+
+
+def download_paper(args: argparse.Namespace):
+  """Downloads a paper from arXiv based on the provided arguments.
+
+  This function fetches a paper (either PDF or HTML) from arXiv using the
+  specified ID and format, saving it to the given output path. It includes
+  error handling for common issues like 404 Not Found and network errors,
+  and enforces a rate limit after each download attempt.
+
+  Args:
+    args: An argparse.Namespace object containing: id (str) -- The arXiv ID of
+      the paper; format (str) -- The desired format ("pdf" or "html"); output
+      (str) -- The file path where the paper will be saved.
+  """
+  # Ensure ID is clean
+  paper_id = args.id.strip()
+
+  if args.format == "pdf":
+    url = f"https://arxiv.org/pdf/{paper_id}.pdf"
+  elif args.format == "html":
+    url = f"https://arxiv.org/html/{paper_id}"
+  else:
+    raise ValueError(f"Unsupported format: {args.format}")
+
+  print(f"Attempting to download {args.format.upper()} from {url}...")
+
+  try:
+    content = _CLIENT.fetch_bytes(url)
+    out_dir = os.path.dirname(args.output)
+    if out_dir:
+      os.makedirs(out_dir, exist_ok=True)
+    with open(args.output, "wb") as f:
+      f.write(content)
+    print(f"Success! Saved to {args.output}")
+
+  except urllib.error.HTTPError as e:
+    if e.code == 404:
+      if args.format == "html":
+        raise DataSourceError(
+            f"HTML 格式不可用 (ID: {paper_id})。较早的论文可能只有 PDF，"
+            "请尝试 --format pdf",
+            source="arxiv",
+        )
+      else:
+        raise DataSourceError(
+            f"论文未找到 (ID: {paper_id})，请检查 ID",
+            source="arxiv",
+        )
+    else:
+      raise NetworkError(
+          f"下载论文时 HTTP 错误 {e.code}: {e.reason}",
+          status_code=e.code,
+          source="arxiv",
+      )
+
+
+def _cli_main():
+  """CLI entry point with SkillError handling."""
+  try:
+    main_args = parse_args()
+    download_paper(main_args)
+  except SkillError as exc:
+    print(json.dumps(skill_error_to_dict(exc), ensure_ascii=False), file=sys.stderr)
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+  _cli_main()

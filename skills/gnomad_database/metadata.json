@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "gnomad_database",
+    "name": "gnomad-database",
+    "description": "Query the Genome Aggregation Database (gnomAD). Use when determining the rarity or allele frequency of specific genetic variants, retrieving gene constraint metrics (pLI, LOEUF) to assess loss-of-function intolerance, finding variants in a genomic region or gene, or querying structural variants. Don't use for analyzing individual patient genomes, tracking somatic mutations in cancer (use COSMIC), or requesting raw sequencing reads (use ENA).",
+    "path": "skills/gnomad_database"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/gnomad_database/scripts/gnomad_query_normalizer.py",
+      "skills/gnomad_database/scripts/get_gene_constraint.py",
+      "skills/gnomad_database/scripts/get_variant_frequency.py",
+      "skills/gnomad_database/scripts/search_variants.py"
+    ],
+    "has_chinese_normalizer": true
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "gnomad",
+        "official_api": "https://gnomad.broadinstitute.org/api",
+        "license_note": "遵守 gnomAD 数据使用政策，保留数据集版本和群体频率上下文。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

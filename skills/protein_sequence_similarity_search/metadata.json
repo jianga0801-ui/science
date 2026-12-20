@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "protein_sequence_similarity_search",
+    "name": "protein-sequence-similarity-search",
+    "description": "Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). Trigger this whenever the user provides a protein sequence or FASTA file and asks to find homologues, sequence matches, or wants to infer protein function based on sequence similarity, but not when the user wants to infer protein function based on structural similarity.",
+    "path": "skills/protein_sequence_similarity_search"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/protein_sequence_similarity_search/scripts/mmseqs2_search.py",
+      "skills/protein_sequence_similarity_search/scripts/uniprot_blast.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "protein_similarity",
+        "official_api": "https://www.ebi.ac.uk/Tools/services/rest/ncbiblast",
+        "license_note": "遵守 EMBL-EBI BLAST 与 ColabFold/MMseqs2 服务使用政策。"
+      },
+      {
+        "id": "uniprot",
+        "official_api": "https://rest.uniprot.org",
+        "license_note": "遵守 UniProt 使用条款并保留 accession 等标识。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}
