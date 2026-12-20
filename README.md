@@ -1,206 +1,283 @@
-# Science Skills
+<div align="center">
 
-> Open-source agent skills suite for general scientific research workflows (life sciences, chemistry, clinical research, academic literature, and digital humanities), with China-network awareness, Chinese query normalization helpers, and local diagnostics.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
+  <img alt="Science Skills — Open-Source Scientific Agent Skills Suite" src="docs/assets/banner-light.svg" width="100%">
+</picture>
 
-**Language**: English (this page) | [简体中文](README.zh-CN.md)
+<br/>
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-41-blue.svg)](docs/inventory/skills-inventory.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-0ea5e9?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/badge/Version-1.1.0-10b981?style=for-the-badge)](CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/Skills-41-6366f1?style=for-the-badge)](docs/inventory/skills-inventory.md)
+[![Python](https://img.shields.io/badge/Python-3.10+-3b82f6?style=for-the-badge&logo=python&logoColor=white)](skills/science_skills_common/pyproject.toml)
+[![CI](https://img.shields.io/github/actions/workflow/status/jianga0801-ui/science/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/jianga0801-ui/science/actions/workflows/ci.yml)
 
-Science Skills is an open-source general scientific research bundle of **41** agent "skills" that AI coding or research agents (Claude Code, Codex, Cursor, Dify, LangGraph, etc.) can load to query scientific databases and models — literature, proteins, structures, genomics, variants, pathways, chemistry, clinical trials, and ancient inscription restoration (`predictingthepast`) — in a reliable, China-network-friendly way.
+<br/>
 
-It does **not** replace the upstream databases. It provides local agent instructions, scripts, network profiles, Chinese query normalizers, diagnostics, and metadata so agents make safer, more consistent, attribution-preserving calls.
+**English** · [简体中文](README.zh-CN.md)
 
----
+[Quick Start](#-quick-start) · [All 41 Skills](#-skills-catalog-41) · [Architecture](#-how-it-works) · [Network Profiles](#-network-profiles) · [Science Doctor](#-science-doctor) · [Contributing](#-contributing)
 
-## Table of Contents
-
-1. [What's included](#whats-included)
-2. [Installation](#installation)
-3. [Quick start](#quick-start)
-4. [Network profiles](#network-profiles)
-5. [Optional proxy](#optional-proxy)
-6. [Science Doctor](#science-doctor)
-7. [Agent compatibility](#agent-compatibility)
-8. [Database terms of use](#database-terms-of-use)
-9. [Attribution](#attribution)
-10. [Contributing](#contributing)
-11. [License](#license)
-12. [Disclaimer](#disclaimer)
+</div>
 
 ---
 
-## What's included
+**Science Skills** is a fully open-source suite of **41 agent skills** that equips AI coding and research assistants (**Claude Code, Codex, Cursor, Dify, LangGraph**, etc.) to work reliably with major scientific databases and models — spanning life sciences, chemistry, clinical research, academic literature, and digital humanities.
 
-| Component | Items |
-|---|---|
-| Skills (41) | General scientific research suite across literature (`pubmed`, `openalex`, `europepmc`, `arxiv`, `biorxiv`), proteins & structures (`uniprot`, `pdb`, `alphafold`, `foldseek`, `interpro`, `hpa`, `string`, `pymol`, `protein_sequence_msa`, `protein_sequence_similarity_search`), genomics & regulation (`ensembl`, `clinvar`, `dbsnp`, `gnomad`, `gtex`, `alphagenome_single_variant_analysis`, `alphagenome_variant_impact_score`, `alphagenome_atlas_website_links`, `encode_ccres`, `jaspar`, `unibind`, `ucsc_conservation_and_tfbs`, `ncbi_sequence_fetch`), pathways & ontologies (`reactome`, `quickgo`, `embl_ebi_ols`), chemistry & clinical (`pubchem`, `chembl`, `openfda`, `opentargets`, `clinical_trials`), digital humanities / epigraphy (`predictingthepast` — Aeneas Latin & Ithaca Ancient Greek), and core tooling (`science_skills_common`, `credentials`, `uv`, `workflow_skill_creator`). Includes `references/citation.bib` for 34 skills. See [docs/inventory/skills-inventory.md](docs/inventory/skills-inventory.md). |
-| Network profiles | `china` (**built-in default**, China-optimized mirrors for selected downloads + Europe PMC fallback), `base` (official sources only), `enterprise` (intranet / private mirror template) |
-| Adapters (5) | Codex, Claude Code, Cursor, Dify, LangGraph |
-| Tools | `science_doctor.py` (local diagnostic), `release_check.py` (repo sanity check), `merge_profiles.py` (base + overlay profile generator) |
-| Chinese query normalizers | AlphaFold, ChEMBL, ClinVar, dbSNP, Ensembl, gnomAD, OpenAlex, openFDA, PDB, PubChem, PubMed, UniProt |
+> [!NOTE]
+> Science Skills does **not** replace upstream databases. It provides structured agent instructions (`SKILL.md`), rate-limited Python scripts, China-aware network profiles, Chinese query normalizers, BibTeX citations, and local diagnostics so agents make safer, more reproducible, attribution-preserving calls.
 
 ---
 
-## Installation
+## ✨ Highlights
 
-1. Copy the skills into your AI agent's skills / plugin location:
-   - **Claude Code (CLI plugin)**: place under `~/.claude/plugins/` (Windows: `%USERPROFILE%\.claude\plugins\`).
-   - **Codex / Cursor / `.agents`**: copy `skills/` into `~/.agents/skills/` (Windows: `%USERPROFILE%\.agents\skills\`) or your client's configured skills path.
-2. Install the shared Python package from the repository root:
+<table>
+  <tr>
+    <td width="50%">
+      <h4>🔬 41 Multi-Disciplinary Skills</h4>
+      Covers literature, proteins &amp; 3D structures, genomics &amp; variants, pathways &amp; ontologies, chemistry &amp; clinical trials, plus ancient inscription restoration (Aeneas / Ithaca). Includes 34 ready-to-cite <code>citation.bib</code> files.
+    </td>
+    <td width="50%">
+      <h4>🌏 China-First Network Layer</h4>
+      Separates official API endpoints from download mirrors via <code>base</code>, <code>china</code> (default), and <code>enterprise</code> profiles — with PDBJ mirrors, Europe PMC fallback, transparent gzip decoding, and non-retryable 429 fast-fail.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h4>🇨🇳 Chinese Query Normalization</h4>
+      Built-in rule-based Chinese-to-English query normalizers across 12 major databases (PubMed, PDB, UniProt, AlphaFold, PubChem, ChEMBL, OpenAlex, openFDA, Ensembl, ClinVar, dbSNP, gnomAD).
+    </td>
+    <td width="50%">
+      <h4>🛡️ Safe &amp; Cross-Platform by Default</h4>
+      First-class Windows PowerShell + macOS/Linux support, cross-process file locks, proxy credential redaction, a dual-platform <code>credentials</code> protocol, centralized <code>.licenses/</code> tracking, and zero-leak <code>science_doctor.py</code>.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🧭 How It Works
+
+```mermaid
+flowchart LR
+    U["Researcher / AI Agent<br/>(Claude Code · Codex · Cursor · Dify · LangGraph)"] --> S["SKILL.md + Normalizers<br/>Chinese → Standard English / IDs"]
+    S --> C["science_skills_common<br/>HttpClient · Rate Limiter · Gzip · Redaction"]
+    P["Network Profile<br/>china (default) · base · enterprise"] -.-> C
+    C --> API["Official Scientific APIs<br/>PubMed · UniProt · OpenAlex · Ensembl · ChEMBL · Open Targets ..."]
+    C --> MIR["Configured Mirrors &amp; Fallbacks<br/>PDBJ · Europe PMC · Local GTF Cache"]
+```
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone & Install
 
 ```powershell
+# Clone repository
+git clone https://github.com/jianga0801-ui/science.git
+cd science
+
+# Install shared HTTP & network-profile package
 python -m pip install .\skills\science_skills_common
 ```
 
+<details>
+<summary><b>macOS / Linux / Git Bash commands &amp; Agent skill paths</b></summary>
+
 ```bash
+git clone https://github.com/jianga0801-ui/science.git
+cd science
 python -m pip install ./skills/science_skills_common
 ```
 
-3. Restart your AI terminal so it picks up the skills.
+Copy `skills/` into your AI agent's skill/plugin directory, then restart your terminal:
+- **Claude Code**: `~/.claude/plugins/` (Windows: `%USERPROFILE%\.claude\plugins\`)
+- **Codex / Cursor / `.agents`**: `~/.agents/skills/` (Windows: `%USERPROFILE%\.agents\skills\`)
 
-The default network profile is `china`, so users on the Chinese mainland get sensible defaults out of the box without extra setup.
+Full guide: [docs/install-guide.md](docs/install-guide.md)
 
-If anything looks off, run the local diagnostic:
+</details>
+
+### 2. Verify Your Environment
 
 ```powershell
+# Offline local check (no external network requests)
+python tools/science_doctor.py --no-network
+
+# Full check including PubMed & PDBJ connectivity probes
 python tools/science_doctor.py
 ```
 
-For step-by-step setup and troubleshooting, see [docs/install-guide.md](docs/install-guide.md) and [docs/troubleshooting.md](docs/troubleshooting.md).
+### 3. Try Offline Query Normalization
 
----
-
-## Quick start
-
-Preview how a Chinese question becomes a PubMed query — without sending any network request:
+Preview how a Chinese biomedical question turns into a standard English query — zero network calls required:
 
 ```powershell
 python skills/pubmed_database/scripts/pubmed_api.py normalize --query "肺癌免疫治疗综述"
-```
-
-Preview a PDB structure lookup:
-
-```powershell
 python skills/pdb_database/scripts/pdb_query_normalizer.py --query "人源蛋白酶晶体结构"
 ```
 
-When a workflow calls a third-party database, keep returned identifiers (PMID, DOI, PDB ID, UniProt Accession, CID, NCT ID, etc.) intact in downstream notes — they are how upstream citations and attribution are preserved.
+> [!TIP]
+> The default network profile is **`china`**, so users in mainland China get PDBJ download acceleration, Europe PMC fallback, and domestic PyPI mirror config out of the box with zero extra setup.
 
 ---
 
-## Network profiles
+## 📚 Skills Catalog (41)
 
-Science Skills separates API access from file-download mirrors using a `base + overlay` architecture (`config/network_profiles/`).
+Full network & script audit: [docs/inventory/skills-inventory.md](docs/inventory/skills-inventory.md)
 
-| Profile | What it does |
-|---|---|
-| `china` (**built-in default**) | China-optimized: official sources for API queries, configured mirrors for selected large downloads (e.g. PDB coordinate files via PDBJ), Europe PMC fallback for PubMed, and Tsinghua/Aliyun PyPI mirrors for `uv`. |
-| `base` | Official sources only — no mirror overrides. Suitable for global environments. Opt in via `SCIENCE_NETWORK_PROFILE=base`. |
-| `enterprise` | Intranet / self-hosted template. Supply your own private endpoint config via `SCIENCE_NETWORK_PROFILE_DIR`. |
+<details open>
+<summary><b>🧬 Genomics, Variants &amp; Regulation (13)</b></summary>
 
-To switch profiles, set `SCIENCE_NETWORK_PROFILE`:
+| Skill | Focus | Highlights |
+|---|---|---|
+| [`alphagenome_single_variant_analysis`](skills/alphagenome_single_variant_analysis/SKILL.md) | Single-variant regulatory impact &amp; tracks | Local `--gtf_path` / `ALPHAGENOME_GTF_PATH`, fuzzy tissue search |
+| [`alphagenome_variant_impact_score`](skills/alphagenome_variant_impact_score/SKILL.md) | AlphaGenome AVI scoring &amp; VCF annotation | Saturation mutagenesis scans, GENCODE v46 GTF queries |
+| [`alphagenome_atlas_website_links`](skills/alphagenome_atlas_website_links/SKILL.md) | AlphaGenome Atlas deep-links | Multi-modality filtering &amp; Ref vs. Alt track charts |
+| [`ensembl_database`](skills/ensembl_database/SKILL.md) | Genes, transcripts, VEP &amp; ID mapping | Chinese normalizer |
+| [`clinvar_database`](skills/clinvar_database/SKILL.md) | Clinical variant pathogenicity | Chinese normalizer |
+| [`dbsnp_database`](skills/dbsnp_database/SKILL.md) | rsID &amp; short-variant annotations | Chinese normalizer |
+| [`gnomad_database`](skills/gnomad_database/SKILL.md) | Population allele frequencies &amp; constraint | Chinese normalizer |
+| [`gtex_database`](skills/gtex_database/SKILL.md) | Tissue expression &amp; eQTLs | GTEx v2 API |
+| [`encode_ccres_database`](skills/encode_ccres_database/SKILL.md) | ENCODE / SCREEN cis-regulatory elements | GraphQL + Portal API |
+| [`jaspar_database`](skills/jaspar_database/SKILL.md) | Transcription factor binding motifs | JASPAR REST v1 |
+| [`unibind_database`](skills/unibind_database/SKILL.md) | Direct TF–DNA binding sites | UniBind API |
+| [`ucsc_conservation_and_tfbs`](skills/ucsc_conservation_and_tfbs/SKILL.md) | Evolutionary conservation &amp; TFBS tracks | UCSC Genome Browser API |
+| [`ncbi_sequence_fetch`](skills/ncbi_sequence_fetch/SKILL.md) | Nucleotide/protein sequences &amp; CDS ORF | Transparent gzip handling |
+
+</details>
+
+<details>
+<summary><b>🧪 Proteins &amp; Structural Biology (10)</b></summary>
+
+| Skill | Focus | Highlights |
+|---|---|---|
+| [`uniprot_database`](skills/uniprot_database/SKILL.md) | Protein annotations, ID mapping &amp; SPARQL | Chinese normalizer |
+| [`pdb_database`](skills/pdb_database/SKILL.md) | 3D structures, metadata &amp; mmCIF/PDB downloads | Chinese normalizer + PDBJ mirror fallback |
+| [`alphafold_database_fetch_and_analyze`](skills/alphafold_database_fetch_and_analyze/SKILL.md) | AlphaFold DB structures, pLDDT &amp; PAE | Chinese normalizer |
+| [`foldseek_structural_search`](skills/foldseek_structural_search/SKILL.md) | Fast 3D structural similarity search | Foldseek web API |
+| [`interpro_database`](skills/interpro_database/SKILL.md) | Protein families, domains &amp; functional sites | EMBL-EBI InterPro API |
+| [`human_protein_atlas_database`](skills/human_protein_atlas_database/SKILL.md) | Tissue/subcellular protein expression | Unified latest `proteinatlas.org` |
+| [`string_database`](skills/string_database/SKILL.md) | Protein–protein interaction networks | Enrichment &amp; network queries |
+| [`protein_sequence_msa`](skills/protein_sequence_msa/SKILL.md) | Multiple sequence alignment | EMBL-EBI Clustal Omega |
+| [`protein_sequence_similarity_search`](skills/protein_sequence_similarity_search/SKILL.md) | Homology search | UniProt BLAST &amp; MMseqs2 |
+| [`pymol`](skills/pymol/SKILL.md) | Local PyMOL structural visualization | Includes CA-trace cartoon recipes |
+
+</details>
+
+<details>
+<summary><b>📖 Academic Literature (5)</b></summary>
+
+| Skill | Focus | Highlights |
+|---|---|---|
+| [`pubmed_database`](skills/pubmed_database/SKILL.md) | Biomedical literature, abstracts &amp; linking | Chinese normalizer + Europe PMC auto-fallback |
+| [`literature_search_openalex`](skills/literature_search_openalex/SKILL.md) | Open scholarly graph, citations &amp; OA PDFs | Chinese normalizer, keyless support, 429 plan-gate handling |
+| [`literature_search_europepmc`](skills/literature_search_europepmc/SKILL.md) | Europe PMC search &amp; open full text | REST webservices |
+| [`literature_search_arxiv`](skills/literature_search_arxiv/SKILL.md) | arXiv preprints, PDF &amp; TeX source | Query syntax reference |
+| [`literature_search_biorxiv`](skills/literature_search_biorxiv/SKILL.md) | bioRxiv / medRxiv preprints | Date-range &amp; DOI search |
+
+</details>
+
+<details>
+<summary><b>💊 Chemistry, Drugs &amp; Clinical Research (5)</b></summary>
+
+| Skill | Focus | Highlights |
+|---|---|---|
+| [`pubchem_database`](skills/pubchem_database/SKILL.md) | Compounds, properties, safety &amp; similarity | Chinese normalizer + POST InChI resolution |
+| [`chembl_database`](skills/chembl_database/SKILL.md) | Bioactivity, molecules &amp; targets | Chinese normalizer |
+| [`opentargets_database`](skills/opentargets_database/SKILL.md) | Target–disease evidence &amp; drug candidates | MONDO/EFO IDs &amp; `get-disease-drugs --min-stage` |
+| [`openfda_database`](skills/openfda_database/SKILL.md) | FDA drugs, adverse events, labels &amp; NDCs | Chinese normalizer + active/discontinued NDC recipes |
+| [`clinical_trials_database`](skills/clinical_trials_database/SKILL.md) | ClinicalTrials.gov v2 registry &amp; eligibility | Structured study schema |
+
+</details>
+
+<details>
+<summary><b>🕸️ Pathways &amp; Ontologies (3) · 🏛️ Digital Humanities (1) · ⚙️ Core &amp; Tooling (4)</b></summary>
+
+| Category | Skill | Description |
+|---|---|---|
+| Pathways &amp; Ontologies | [`reactome_database`](skills/reactome_database/SKILL.md) | Pathway enrichment, hierarchy &amp; diagram export (`svg`/`jpg`/`png`) |
+| Pathways &amp; Ontologies | [`quickgo_database`](skills/quickgo_database/SKILL.md) | Gene Ontology (GO) &amp; ECO evidence annotations |
+| Pathways &amp; Ontologies | [`embl_ebi_ols`](skills/embl_ebi_ols/SKILL.md) | Biomedical ontology term resolution (OLS4) |
+| Digital Humanities | [`predictingthepast`](skills/predictingthepast/SKILL.md) | Ancient Latin (**Aeneas**) &amp; Ancient Greek (**Ithaca**) inscription restoration, dating, attribution &amp; parallels |
+| Core &amp; Tooling | [`science_skills_common`](skills/science_skills_common/SKILL.md) | Shared `HttpClient`, network profiles, rate limiter &amp; Chinese query policy |
+| Core &amp; Tooling | [`credentials`](skills/credentials/SKILL.md) | Safe API key verification &amp; hidden-input setup (**Windows PowerShell + bash**) |
+| Core &amp; Tooling | [`uv`](skills/uv/SKILL.md) | Fast isolated Python script runner setup |
+| Core &amp; Tooling | [`workflow_skill_creator`](skills/workflow_skill_creator/SKILL.md) | Scaffold new reusable workflow skills with placement guidelines |
+
+</details>
+
+---
+
+## 🌐 Network Profiles & Optional Proxy
+
+Profiles use a **`base + overlay`** architecture (`config/network_profiles/`, generated via `python tools/merge_profiles.py`):
+
+| Profile | Behavior | When to Use |
+|---|---|---|
+| `china` *(default)* | Official APIs + PDBJ download mirror + Europe PMC fallback + Tsinghua/Aliyun PyPI mirrors | Mainland China (zero config) |
+| `base` | Official sources only, no mirror rewriting | Global / unrestricted networks |
+| `enterprise` | Intranet / private-mirror template via `SCIENCE_NETWORK_PROFILE_DIR` | Institutional / air-gapped networks |
 
 ```powershell
-# PowerShell
+# Switch network profile (PowerShell)
 $env:SCIENCE_NETWORK_PROFILE = "base"
-```
 
-```bash
-# macOS / Linux / Git Bash
-export SCIENCE_NETWORK_PROFILE="base"
-```
-
-See [config/network_profiles/README.md](config/network_profiles/README.md) and [docs/inventory/network-risk-matrix.md](docs/inventory/network-risk-matrix.md) for details.
-
----
-
-## Optional proxy
-
-Proxy configuration is optional. The shared HTTP client checks `SCIENCE_PROXY` first, then `HTTPS_PROXY`, then `HTTP_PROXY`.
-
-```powershell
-# PowerShell
+# Optional proxy (checked in order: SCIENCE_PROXY > HTTPS_PROXY > HTTP_PROXY)
 $env:SCIENCE_PROXY = "http://127.0.0.1:7890"
 ```
 
 ```bash
 # macOS / Linux / Git Bash
+export SCIENCE_NETWORK_PROFILE="base"
 export SCIENCE_PROXY="http://127.0.0.1:7890"
 ```
 
-Do not paste private proxy credentials into chats, documents, or logs. Science Doctor only reports whether a proxy variable is set — it never prints the value.
+> [!IMPORTANT]
+> Never paste proxy credentials or API keys into chats or logs. Use the [`credentials`](skills/credentials/SKILL.md) skill protocol for safe `.env` setup. `science_doctor.py` checks presence only and never prints secret values.
 
 ---
 
-## Science Doctor
-
-A local diagnostic that reports Python / `uv` versions, active network profile, package manifest status, `.env` presence, proxy configuration status, temp-lock-file accessibility, and (optionally) PubMed / PDBJ connectivity probes.
+## 🩺 Science Doctor & Repository Checks
 
 ```powershell
-# Local only (no network)
-python tools/science_doctor.py --no-network
-
-# Full diagnostic with network probes
-python tools/science_doctor.py
+python tools/science_doctor.py --no-network   # Fast offline JSON diagnostics
+python tools/science_doctor.py --auto-heal    # Auto-install missing uv & mirror config
+python tools/release_check.py                 # Validate all 41 skills, profiles, adapters & docs
+python -m unittest discover -s tests -v       # Run full test suite (119 tests)
 ```
 
-It does not read `.env` contents and does not print secrets.
+---
+
+## 🤖 Agent Compatibility
+
+Thin, logic-free adapter declarations live under `adapters/`:
+
+| Agent / Framework | Adapter Path | Notes |
+|---|---|---|
+| **Claude Code** | [`adapters/claude-code/`](adapters/claude-code/README.md) | Native plugin / `skills/` discovery |
+| **Codex** | [`adapters/codex/`](adapters/codex/README.md) | Loads repository `skills/` structure directly |
+| **Cursor** | [`adapters/cursor/`](adapters/cursor/README.md) | Project rules pointing to `skills/` |
+| **Dify** | [`adapters/dify/`](adapters/dify/README.md) | External tool mapping without code duplication |
+| **LangGraph** | [`adapters/langgraph/`](adapters/langgraph/README.md) | Compose skill scripts as graph nodes |
 
 ---
 
-## Agent compatibility
+## ⚖️ Compliance, Attribution & License
 
-Adapter declarations and integration notes are included for:
-
-- **Codex** — `adapters/codex/`
-- **Claude Code** — `adapters/claude-code/`
-- **Cursor** — `adapters/cursor/`
-- **Dify** — `adapters/dify/`
-- **LangGraph** — `adapters/langgraph/`
-
-The skills themselves are agent-neutral Markdown + Python.
+- **Database Terms &amp; `.licenses/`**: Users must follow each data source's terms, rate limits, and citation rules (see [docs/inventory/data-source-license-matrix.md](docs/inventory/data-source-license-matrix.md)). First-use skill acknowledgments are centralized in `.licenses/<skill_name>_LICENSE.txt` (git-ignored).
+- **Upstream Attribution**: Derived from [google-deepmind/science-skills](https://github.com/google-deepmind/science-skills) (code: Apache-2.0; prompt text: CC-BY-4.0). See [NOTICE](NOTICE) for full attribution. **This is not an official Google product.**
+- **License**: [Apache License 2.0](LICENSE) · Copyright 2026 Jinxiao Wang.
 
 ---
 
-## Database terms of use
+## 🤝 Contributing
 
-Science Skills is an automation aid; it does not own or sublicense any third-party database content. You are responsible for following each data source's terms, rate limits, account policies, citation requirements, and usage restrictions. First-use skill license acknowledgments are stored centrally under `.licenses/<skill_name>_LICENSE.txt` in your workspace root (ignored by `.gitignore`).
+Issues and PRs are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [docs/troubleshooting.md](docs/troubleshooting.md), and [CHANGELOG.md](CHANGELOG.md).
 
-Full per-source matrix: [docs/inventory/data-source-license-matrix.md](docs/inventory/data-source-license-matrix.md).
-
-Do **not** use this package to bypass third-party rate limits or licensing terms.
-
----
-
-## Attribution
-
-This project is derived from [google-deepmind/science-skills](https://github.com/google-deepmind/science-skills).
-
-- **Code** components derived from the upstream project are governed by the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-- **Prompt / instruction text** components derived from the upstream project are governed by [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
-
-See `NOTICE` for the complete attribution statement and modifications relative to the upstream project.
-
-**This is not an official Google product.** Google LLC is not responsible for this distribution, its quality, its support, or its downstream use.
-
----
-
-## Contributing
-
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, test commands, and review expectations. Security reports: see [SECURITY.md](SECURITY.md).
-
-If you find this project useful, a GitHub star helps others discover it.
-
----
-
-## License
-
-[Apache License 2.0](LICENSE). Copyright 2026 Jinxiao Wang.
-
----
-
-## Disclaimer
-
-Science Skills is provided "AS IS", without warranty of any kind. The authors are not responsible for any direct or indirect damages arising from the use of this software, including but not limited to loss of research data, third-party database account suspension, or business interruption. You assume all risks associated with use.
+<div align="center">
+  <sub>If Science Skills saves you time in research, consider giving it a ⭐ on GitHub!</sub>
+</div>
