@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "alphagenome_variant_impact_score",
+    "name": "alphagenome-variant-impact-score",
+    "description": "Score, annotate, and analyze the functional impact of genetic variants using AlphaGenome Variant Impact (AVI) scores via the AlphaGenome Atlas API.",
+    "path": "skills/alphagenome_variant_impact_score"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/alphagenome_variant_impact_score/scripts/alphagenome_atlas_avi.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "alphagenome",
+        "official_api": "https://deepmind.google.com/science/alphagenome/",
+        "license_note": "遵守 AlphaGenome 服务、Google Cloud Storage 文件和模型使用条款（仅限科研用途，不得用于临床诊断）。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

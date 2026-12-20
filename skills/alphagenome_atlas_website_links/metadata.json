@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "alphagenome_atlas_website_links",
+    "name": "alphagenome-atlas-website-links",
+    "description": "Constructs deep-links and URLs for the AlphaGenome Atlas website, supporting single-variant exploration links, genomic locus views, candidate summary tables, and reference vs. alternate track predictions.",
+    "path": "skills/alphagenome_atlas_website_links"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/alphagenome_atlas_website_links/scripts/alphagenome_atlas_links.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "alphagenome",
+        "official_api": "https://deepmind.google.com/science/alphagenome/",
+        "license_note": "遵守 AlphaGenome Atlas 服务与研究用途使用条款。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

@@ -88,6 +88,13 @@ GTF_URL = (
     'https://storage.googleapis.com/alphagenome/reference/gencode/'
     'hg38/gencode.v46.annotation.gtf.gz.feather'
 )
+
+
+def load_gtf(gtf_path: str | None = None) -> pd.DataFrame:
+  """Loads the GTF feather file from a path or URL."""
+  path = gtf_path or os.environ.get('ALPHAGENOME_GTF_PATH', GTF_URL)
+  print(f'Loading GTF from {path}...')
+  return pd.read_feather(path)
 API_ADDRESS = 'dns:///gdmscience.googleapis.com:443'
 
 COLOR_REF = '#22AAE1'
@@ -115,11 +122,13 @@ def colored_sashimi_plot(
     color: Color of the sashimi plot.
   """
   rng = rng or np.random.default_rng()
-  total = np.sum([junction.k for junction in junctions])
+  total = sum(junction.k for junction in junctions)
+  if total == 0:
+    return
   # Random jitter position to avoid overlap.
   jitters = rng.uniform(low=0.05, high=0.15, size=len(junctions))
 
-  for junction, jt in zip(junctions, jitters):
+  for junction, jt in zip(junctions, jitters, strict=True):
     if junction.k < filter_threshold:
       continue
     k = junction.k / total
@@ -1069,9 +1078,8 @@ def visualize_variant_effects(variant_args: Any) -> None:
   )
   print(f'Requested Outputs: {[o.name for o in requested_outputs]}')
 
-  # Load GTF for Gene Info
-  print('Loading GTF...')
-  gtf = pd.read_feather(GTF_URL)
+  # Load GTF for gene info.
+  gtf = load_gtf(getattr(variant_args, 'gtf_path', None))
 
   gene_interval, strand, transcripts, gene_gtf = load_target_gene_info(
       gtf, variant_args.gene, interval_1mb
@@ -1209,6 +1217,15 @@ def main(argv: list[str] | None = None) -> None:
       '--description',
       default=None,
       help='Natural language summary of the variant effect.',
+  )
+  parser.add_argument(
+      '--gtf_path',
+      type=str,
+      default=None,
+      help=(
+          'Path or URL to the GTF feather file (defaults to'
+          ' $ALPHAGENOME_GTF_PATH or the public GCS URL).'
+      ),
   )
   args = parser.parse_args(argv)
 

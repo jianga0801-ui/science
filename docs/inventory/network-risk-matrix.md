@@ -21,6 +21,7 @@
 | `genome.ucsc.edu` | 美国加州大学圣克鲁兹分校 (UCSC) | 🔴 极差 (直连高概率握手超时) | 🔴 极高 (250ms+) | ❌ 低 | 1. 强制建议通过 `SCIENCE_PROXY` 代理访问以防查询失败 |
 | `jaspar.elixir.no` | 挪威 Elixir (JASPAR) | 🟡 中等 | 🟡 中等 | ❌ 低 | 1. 缓存高频转录因子结合矩阵 |
 | `reactome.org` | Reactome (通路数据库) | 🟡 中等 | 🟡 中等 | ❌ 低 | 1. 通路分析使用 lightweight json 接口，不主动下载超大 diagram svg |
+| `storage.googleapis.com`<br>`gdmscience.googleapis.com` | Google Cloud Storage / AlphaGenome & Predicting The Past | 🔴 极差 (国内直连通常不可达) | 🔴 极高 | 🔴 高 | 1. 推荐配置 `SCIENCE_PROXY`<br>2. AlphaGenome GENCODE GTF 下载一次后可通过 `ALPHAGENOME_GTF_PATH` 或 `--gtf_path` 本地复用<br>3. Predicting The Past 模型权重首次下载后默认缓存于 `~/.predictingthepast/models` |
 
 ---
 

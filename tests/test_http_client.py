@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+import gzip
 import io
 import unittest
 from unittest import mock
@@ -118,6 +119,50 @@ class HttpClientTest(unittest.TestCase):
     self.assertIsInstance(results[1], HttpError)
     self.assertEqual(results[1].status_code, 404)
     self.assertEqual(results[2].data, b"Success")
+
+  def test_response_text_and_json_transparently_decompress_gzip(self):
+    payload = b'{"ok": true, "msg": "hello"}'
+    gz_payload = gzip.compress(payload)
+    resp = http_client.HttpResponse(
+        data=gz_payload,
+        status_code=200,
+        headers={},
+        url="https://example.org/data",
+    )
+    self.assertEqual(resp.data, gz_payload)
+    self.assertEqual(resp.text, payload.decode("utf-8"))
+    self.assertEqual(resp.json(), {"ok": True, "msg": "hello"})
+
+  def test_http_error_json_transparently_decompresses_gzip(self):
+    gz_body = gzip.compress(b'{"error": "Plan upgrade required"}')
+    err = HttpError("HTTP 429", status_code=429, body=gz_body, url="https://example.org")
+    self.assertEqual(err.json(), {"error": "Plan upgrade required"})
+    self.assertTrue(http_client.is_non_retryable_429(429, gz_body))
+    self.assertFalse(http_client.is_non_retryable_429(429, b'{"error": "rate limit"}'))
+
+  @mock.patch("urllib.request.OpenerDirector.open")
+  def test_plan_upgrade_429_is_not_retried(self, mock_open):
+    import urllib.error
+    calls = 0
+
+    def side_effect(*args, **kwargs):
+      nonlocal calls
+      calls += 1
+      raise urllib.error.HTTPError(
+          "https://api.openalex.org/works",
+          429,
+          "Too Many Requests",
+          {},
+          io.BytesIO(gzip.compress(b'{"error": "Plan upgrade required"}')),
+      )
+
+    mock_open.side_effect = side_effect
+    client = HttpClient("https://api.openalex.org", qps=100.0, max_retries=5)
+    with self.assertRaises(HttpError) as ctx:
+      client.fetch("https://api.openalex.org/works")
+
+    self.assertEqual(ctx.exception.status_code, 429)
+    self.assertEqual(calls, 1)
 
 
 if __name__ == "__main__":

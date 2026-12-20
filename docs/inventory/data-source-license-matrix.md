@@ -1,13 +1,13 @@
 # 科学数据源许可与合规矩阵 (Data Source License Matrix)
 
-本文件覆盖当前 37 个技能中会访问外部网络的数据源。Science Skills 只提供自动化查询工具，不拥有第三方数据库数据版权；用户仍需遵守对应数据库、论文、预印本、模型服务和 API 的条款。
+本文件覆盖当前 41 个技能中会访问外部网络的数据源。Science Skills 只提供自动化查询工具，不拥有第三方数据库数据版权；用户仍需遵守对应数据库、论文、预印本、模型服务和 API 的条款。各技能运行期生成的首次许可确认记录统一存放在工作区根目录 `.licenses/<skill_name>_LICENSE.txt`。
 
 ## 1. 数据源许可与合规矩阵一览
 
 | 数据源 ID | 官方/主服务地址 | 镜像/替代源 | 覆盖技能 | 主要许可 / 使用条款 | 核心限制与合规注意事项 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | <code>alphafold</code> | <code>https://alphafold.ebi.ac.uk</code><br>Download: <code>https://alphafold.ebi.ac.uk/files/</code> | 无通用镜像；可通过 <code>SCIENCE_PROXY</code> 或企业 profile 配置 | <code>alphafold_database_fetch_and_analyze</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 EMBL-EBI AlphaFold 数据使用与引用要求。 |
-| <code>alphagenome</code> | <code>https://deepmind.google.com/science/alphagenome/</code><br>Download: <code>https://storage.googleapis.com/alphagenome/reference/gencode/</code> | 无通用镜像；可通过 <code>SCIENCE_PROXY</code> 或企业 profile 配置 | <code>alphagenome_single_variant_analysis</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 AlphaGenome 服务、Google Cloud Storage 文件和模型使用条款。 |
+| <code>alphagenome</code> | <code>https://deepmind.google.com/science/alphagenome/</code><br>Download: <code>https://storage.googleapis.com/alphagenome/reference/gencode/</code> | 无通用镜像；可通过 <code>SCIENCE_PROXY</code>、本地 <code>ALPHAGENOME_GTF_PATH</code> 或企业 profile 配置 | <code>alphagenome_single_variant_analysis</code><br><code>alphagenome_variant_impact_score</code><br><code>alphagenome_atlas_website_links</code> | 数据库/服务自有条款；严格限科研用途，禁止临床诊断 | 遵守 AlphaGenome 服务、Google Cloud Storage 文件和模型使用条款。 |
 | <code>arxiv</code> | <code>http://export.arxiv.org/api/query</code><br>Download: <code>https://arxiv.org/pdf/</code> | <code>https://export.arxiv.org/e-print/</code> | <code>literature_search_arxiv</code> | 论文级许可证各不相同；API 需礼貌访问 | 遵守 arXiv API 使用政策和论文原始许可证。 |
 | <code>biorxiv</code> | <code>https://api.biorxiv.org</code> | <code>https://www.biorxiv.org</code> | <code>literature_search_biorxiv</code> | 预印本版权归作者/平台条款约束 | 遵守 bioRxiv/medRxiv API 与预印本版权条款。 |
 | <code>chembl</code> | <code>https://www.ebi.ac.uk/chembl/api/data</code> | 无通用镜像；可通过 <code>SCIENCE_PROXY</code> 或企业 profile 配置 | <code>chembl_database</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 ChEMBL/EMBL-EBI 使用条款，注意第三方化合物数据来源。 |
@@ -29,6 +29,7 @@
 | <code>openfda</code> | <code>https://api.fda.gov</code> | 无通用镜像；可通过 <code>SCIENCE_PROXY</code> 或企业 profile 配置 | <code>openfda_database</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 openFDA 使用政策，注意 FDA 数据免责声明。 |
 | <code>opentargets</code> | <code>https://api.platform.opentargets.org/api/v4/graphql</code> | 无通用镜像；可通过 <code>SCIENCE_PROXY</code> 或企业 profile 配置 | <code>opentargets_database</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 Open Targets Platform 数据许可和引用要求。 |
 | <code>pdb</code> | <code>https://data.rcsb.org</code><br>Download: <code>https://files.rcsb.org/download/</code> | <code>https://www.ebi.ac.uk/pdbe/</code> | <code>pdb_database</code> | CC0 1.0；学术引用为社区规范 | 遵守 RCSB PDB / wwPDB 数据使用和署名要求。 |
+| <code>predictingthepast</code> | <code>https://predictingthepast.com</code><br>Download: <code>https://storage.googleapis.com/ithaca-resources/models</code> | 无通用镜像；模型权重下载后默认缓存于 <code>~/.predictingthepast/models</code> | <code>predictingthepast</code> | 开源模型与底层碑铭数据集条款（PHI Fair Use、EDR/EDCS_ETL CC-BY、EDH CC-BY-SA） | 首次使用须引用 Ithaca / Aeneas 论文并完整署名对应碑铭数据集。 |
 | <code>protein_msa</code> | <code>https://www.ebi.ac.uk/Tools/services/rest/clustalo/</code> | 无通用镜像；可通过 <code>SCIENCE_PROXY</code> 或企业 profile 配置 | <code>protein_sequence_msa</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 EMBL-EBI Job Dispatcher 使用条款，避免高频提交。 |
 | <code>protein_similarity</code> | <code>https://www.ebi.ac.uk/Tools/services/rest/ncbiblast</code> | <code>https://api.colabfold.com</code> | <code>protein_sequence_similarity_search</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 EMBL-EBI BLAST 与 ColabFold/MMseqs2 服务使用政策。 |
 | <code>pubchem</code> | <code>https://pubchem.ncbi.nlm.nih.gov</code> | <code>https://www.ebi.ac.uk/chembl/</code> | <code>pubchem_database</code> | 数据库/服务自有条款；第三方数据可能另有许可证 | 遵守 PubChem PUG-REST 使用政策和 NCBI 访问限制。 |

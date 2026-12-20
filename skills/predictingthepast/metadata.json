@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "package_id": "science-skills",
+  "skill": {
+    "directory": "predictingthepast",
+    "name": "predictingthepast",
+    "description": "Ancient text restoration, attribution, dating, contextualization, and embedding via Aeneas (Latin) and Ithaca (Ancient Greek).",
+    "path": "skills/predictingthepast"
+  },
+  "implementation": {
+    "scripts": [
+      "skills/predictingthepast/scripts/preprocess.py",
+      "skills/predictingthepast/scripts/run_inference.py",
+      "skills/predictingthepast/scripts/visualize_results.py"
+    ],
+    "has_chinese_normalizer": false
+  },
+  "network": {
+    "requires_network": true,
+    "sources": [
+      {
+        "id": "predictingthepast",
+        "official_api": "https://predictingthepast.com",
+        "license_note": "遵守 Aeneas / Ithaca 开源模型与底层碑铭数据集（PHI、EDR、EDH、EDCS_ETL）的署名及使用条款。"
+      }
+    ]
+  },
+  "compliance": {
+    "preserve_upstream_license": true,
+    "upstream": {
+      "name": "Google DeepMind science-skills",
+      "repository": "https://github.com/google-deepmind/science-skills",
+      "license": "Apache-2.0"
+    }
+  }
+}

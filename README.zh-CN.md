@@ -1,14 +1,14 @@
 # Science Skills
 
-> 面向科研数据库工作流的开源 Agent 技能包，内置国内网络感知、中文查询归一化与本地诊断工具。
+> 面向通用科研工作流的开源 Agent 技能库（覆盖生命科学、化学药物、临床试验、学术文献与数字人文/古碑铭研究），内置国内网络感知、中文查询归一化与本地诊断工具。
 
 **语言**：[English](README.md) | 简体中文（本页）
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-37-blue.svg)](docs/inventory/skills-inventory.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-41-blue.svg)](docs/inventory/skills-inventory.md)
 
-Science Skills 是一个完全开源的 Agent 技能集合，内置 **37 个**科研数据库与工作流技能，让 AI 编程或科研助手（Claude Code、Codex、Cursor、Dify、LangGraph 等）能够以**更可靠、对中国大陆网络更友好**的方式访问主流科研数据库——涵盖文献检索、蛋白与结构、基因组与变异、通路与本体、药物化学与临床试验等场景。
+Science Skills 是一个完全开源的通用科研 Agent 技能库，内置 **41 个**科研数据库与模型技能，让 AI 编程或科研助手（Claude Code、Codex、Cursor、Dify、LangGraph 等）能够以**更可靠、对中国大陆网络更友好**的方式访问科研资源——涵盖文献检索、蛋白与结构、基因组与变异、通路与本体、药物化学、临床试验以及古拉丁语/古希腊语碑铭修复（`predictingthepast`）等场景。
 
 它**不**替代上游数据库本身，而是提供本地 Agent 指令、脚本、网络 profile、中文查询归一化、诊断工具与元数据，使调用更稳定、更一致，并完整保留上游标识符与署名信息。
 
@@ -35,7 +35,7 @@ Science Skills 是一个完全开源的 Agent 技能集合，内置 **37 个**�
 
 | 组件 | 具体内容 |
 |---|---|
-| 技能（37 个） | 文献（`pubmed`、`openalex`、`europepmc`、`arxiv`、`biorxiv`）；蛋白与结构（`uniprot`、`pdb`、`alphafold`、`foldseek`、`interpro`、`hpa`、`string`、`pymol`、`protein_sequence_msa`、`protein_sequence_similarity_search`）；基因组与调控（`ensembl`、`clinvar`、`dbsnp`、`gnomad`、`gtex`、`alphagenome`、`encode_ccres`、`jaspar`、`unibind`、`ucsc_conservation_and_tfbs`、`ncbi_sequence_fetch`）；通路与本体（`reactome`、`quickgo`、`embl_ebi_ols`）；化学与临床（`pubchem`、`chembl`、`openfda`、`opentargets`、`clinical_trials`）；公共与辅助工具（`science_skills_common`、`uv`、`workflow_skill_creator`）。完整清单见 [docs/inventory/skills-inventory.md](docs/inventory/skills-inventory.md)。 |
+| 技能（41 个） | 文献（`pubmed`、`openalex`、`europepmc`、`arxiv`、`biorxiv`）；蛋白与结构（`uniprot`、`pdb`、`alphafold`、`foldseek`、`interpro`、`hpa`、`string`、`pymol`、`protein_sequence_msa`、`protein_sequence_similarity_search`）；基因组与调控（`ensembl`、`clinvar`、`dbsnp`、`gnomad`、`gtex`、`alphagenome_single_variant_analysis`、`alphagenome_variant_impact_score`、`alphagenome_atlas_website_links`、`encode_ccres`、`jaspar`、`unibind`、`ucsc_conservation_and_tfbs`、`ncbi_sequence_fetch`）；通路与本体（`reactome`、`quickgo`、`embl_ebi_ols`）；化学与临床（`pubchem`、`chembl`、`openfda`、`opentargets`、`clinical_trials`）；数字人文/古碑铭（`predictingthepast`：Aeneas 古拉丁语与 Ithaca 古希腊语）；公共与安全协议工具（`science_skills_common`、`credentials`、`uv`、`workflow_skill_creator`）。内置 34 份 `references/citation.bib` 标准学术引用文件。完整清单见 [docs/inventory/skills-inventory.md](docs/inventory/skills-inventory.md)。 |
 | 网络 Profile | `china`（**内置默认值**，国内优化镜像 + Europe PMC 备选 + 国内 PyPI 镜像）、`base`（仅官方源）、`enterprise`（内网 / 私有镜像模板） |
 | 适配器（5 个） | Codex、Claude Code、Cursor、Dify、LangGraph |
 | 工具 | `science_doctor.py`（本地体检）、`release_check.py`（仓库自检）、`merge_profiles.py`（base + overlay 配置合成） |
@@ -168,7 +168,7 @@ python tools/science_doctor.py
 
 ## 第三方数据库使用条款
 
-Science Skills 仅提供自动化工具，**不拥有**任何第三方数据库的内容版权。使用本工具访问数据库时，请自行遵守各数据源的使用条款、速率限制、账号政策、引用要求与使用限制。
+Science Skills 仅提供自动化工具，**不拥有**任何第三方数据库的内容版权。使用本工具访问数据库时，请自行遵守各数据源的使用条款、速率限制、账号政策、引用要求与使用限制。各技能首次使用生成的许可确认记录统一集中存放在工作区根目录 `.licenses/<skill_name>_LICENSE.txt`（已加入 `.gitignore`）。
 
 完整数据源许可矩阵：[docs/inventory/data-source-license-matrix.md](docs/inventory/data-source-license-matrix.md)。
 

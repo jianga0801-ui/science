@@ -132,6 +132,8 @@ PDF_TIMEOUT_SECS = 60
 MAX_RETRIES = 5
 TRUNCATE_LINE_LIMIT = 500
 
+PLAN_UPGRADE_ERROR = "Plan upgrade required"
+
 ENTITY_TYPES = [
     "works",
     "authors",
@@ -234,7 +236,17 @@ def fetch_with_retry(
       data["_response_headers"] = resp.headers
     return data
   except http_client.HttpError as e:
-    if e.status_code == 429 and not api_key:
+    if http_client.is_non_retryable_429(e.status_code, e.body) or (
+        e.status_code == 429 and PLAN_UPGRADE_ERROR.lower() in str(e).lower()
+    ):
+      logging.error(
+          "OpenAlex says this request needs a paid plan (HTTP 429 '%s'), e.g."
+          " because it uses a plan-gated filter such as from_created_date."
+          " Retrying or adding a free API key will not help; drop that part"
+          " of the query or see https://openalex.org/pricing.",
+          PLAN_UPGRADE_ERROR,
+      )
+    elif e.status_code == 429 and not api_key:
       logging.warning(
           "Rate limit hit (429 Too Many Requests). You are currently running "
           "without an API key, which limits API usage. Please provide an API "
@@ -605,19 +617,31 @@ def handle_rate_limit(args: argparse.Namespace) -> None:
   limit_val = headers.get("x-ratelimit-limit")
   remaining_val = headers.get("x-ratelimit-remaining")
   reset_val = headers.get("x-ratelimit-reset")
+  limit_usd_val = headers.get("x-ratelimit-limit-usd")
+  remaining_usd_val = headers.get("x-ratelimit-remaining-usd")
 
-  limits = {
+  limits: dict[str, Any] = {
+      "authenticated": bool(args.api_key),
       "x-ratelimit-limit": limit_val,
       "x-ratelimit-remaining": remaining_val,
       "x-ratelimit-reset": reset_val,
   }
+  if limit_usd_val is not None:
+    limits["x-ratelimit-limit-usd"] = limit_usd_val
+  if remaining_usd_val is not None:
+    limits["x-ratelimit-remaining-usd"] = remaining_usd_val
+  notice = data.get("meta", {}).get("notice")
+  if notice:
+    limits["notice"] = notice
 
-  if limit_val is None and remaining_val is None:
+  if not args.api_key:
     logging.warning(
-        "Rate limit headers were not returned by the API. This can happen"
-        " when using an unauthenticated (polite pool) request. Provide an"
-        " API key via --api-key or OPENALEX_API_KEY for detailed limits."
+        "No API key set; limits reflect the shared keyless per-IP budget."
+        " Provide an API key via --api-key or OPENALEX_API_KEY for a dedicated"
+        " daily budget and higher rate limits."
     )
+  elif limit_val is None and remaining_val is None:
+    logging.warning("Rate limit headers were not returned by the API.")
 
   # Output the captured limits to the user.
   print_json({"rate_limits": limits})

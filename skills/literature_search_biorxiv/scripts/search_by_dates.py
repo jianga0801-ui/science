@@ -75,6 +75,7 @@ MIN_REQUEST_INTERVAL = 1.0  # seconds between API requests
 MAX_RETRIES = 4
 USER_AGENT = ""
 
+BIORXIV_PAGE_SIZE = 30
 BIORXIV_CATEGORIES = [
     "animal_behavior_and_cognition",
     "biochemistry",
@@ -262,7 +263,7 @@ def search_biorxiv(args):
     # rather than the true total, which causes premature stopping.
     cursor += len(collection)
 
-    if len(collection) < 100:
+    if len(collection) < BIORXIV_PAGE_SIZE:
       # A short page is the only reliable signal that we've fetched everything.
       break
 

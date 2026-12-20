@@ -1,14 +1,14 @@
 # Science Skills
 
-> Open-source agent skills for scientific database workflows, with China-network awareness, Chinese query normalization helpers, and local diagnostics.
+> Open-source agent skills suite for general scientific research workflows (life sciences, chemistry, clinical research, academic literature, and digital humanities), with China-network awareness, Chinese query normalization helpers, and local diagnostics.
 
 **Language**: English (this page) | [简体中文](README.zh-CN.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-37-blue.svg)](docs/inventory/skills-inventory.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-41-blue.svg)](docs/inventory/skills-inventory.md)
 
-Science Skills is an open-source bundle of **37** agent "skills" that AI coding or research agents (Claude Code, Codex, Cursor, Dify, LangGraph, etc.) can load to query major scientific databases — literature, proteins, structures, genomics, variants, pathways, drugs, and clinical trials — in a reliable, China-network-friendly way.
+Science Skills is an open-source general scientific research bundle of **41** agent "skills" that AI coding or research agents (Claude Code, Codex, Cursor, Dify, LangGraph, etc.) can load to query scientific databases and models — literature, proteins, structures, genomics, variants, pathways, chemistry, clinical trials, and ancient inscription restoration (`predictingthepast`) — in a reliable, China-network-friendly way.
 
 It does **not** replace the upstream databases. It provides local agent instructions, scripts, network profiles, Chinese query normalizers, diagnostics, and metadata so agents make safer, more consistent, attribution-preserving calls.
 
@@ -35,7 +35,7 @@ It does **not** replace the upstream databases. It provides local agent instruct
 
 | Component | Items |
 |---|---|
-| Skills (37) | Full suite across literature (`pubmed`, `openalex`, `europepmc`, `arxiv`, `biorxiv`), proteins & structures (`uniprot`, `pdb`, `alphafold`, `foldseek`, `interpro`, `hpa`, `string`, `pymol`, `protein_sequence_msa`, `protein_sequence_similarity_search`), genomics & regulation (`ensembl`, `clinvar`, `dbsnp`, `gnomad`, `gtex`, `alphagenome`, `encode_ccres`, `jaspar`, `unibind`, `ucsc_conservation_and_tfbs`, `ncbi_sequence_fetch`), pathways & ontologies (`reactome`, `quickgo`, `embl_ebi_ols`), chemistry & clinical (`pubchem`, `chembl`, `openfda`, `opentargets`, `clinical_trials`), and core tooling (`science_skills_common`, `uv`, `workflow_skill_creator`). See [docs/inventory/skills-inventory.md](docs/inventory/skills-inventory.md). |
+| Skills (41) | General scientific research suite across literature (`pubmed`, `openalex`, `europepmc`, `arxiv`, `biorxiv`), proteins & structures (`uniprot`, `pdb`, `alphafold`, `foldseek`, `interpro`, `hpa`, `string`, `pymol`, `protein_sequence_msa`, `protein_sequence_similarity_search`), genomics & regulation (`ensembl`, `clinvar`, `dbsnp`, `gnomad`, `gtex`, `alphagenome_single_variant_analysis`, `alphagenome_variant_impact_score`, `alphagenome_atlas_website_links`, `encode_ccres`, `jaspar`, `unibind`, `ucsc_conservation_and_tfbs`, `ncbi_sequence_fetch`), pathways & ontologies (`reactome`, `quickgo`, `embl_ebi_ols`), chemistry & clinical (`pubchem`, `chembl`, `openfda`, `opentargets`, `clinical_trials`), digital humanities / epigraphy (`predictingthepast` — Aeneas Latin & Ithaca Ancient Greek), and core tooling (`science_skills_common`, `credentials`, `uv`, `workflow_skill_creator`). Includes `references/citation.bib` for 34 skills. See [docs/inventory/skills-inventory.md](docs/inventory/skills-inventory.md). |
 | Network profiles | `china` (**built-in default**, China-optimized mirrors for selected downloads + Europe PMC fallback), `base` (official sources only), `enterprise` (intranet / private mirror template) |
 | Adapters (5) | Codex, Claude Code, Cursor, Dify, LangGraph |
 | Tools | `science_doctor.py` (local diagnostic), `release_check.py` (repo sanity check), `merge_profiles.py` (base + overlay profile generator) |
@@ -166,7 +166,7 @@ The skills themselves are agent-neutral Markdown + Python.
 
 ## Database terms of use
 
-Science Skills is an automation aid; it does not own or sublicense any third-party database content. You are responsible for following each data source's terms, rate limits, account policies, citation requirements, and usage restrictions.
+Science Skills is an automation aid; it does not own or sublicense any third-party database content. You are responsible for following each data source's terms, rate limits, account policies, citation requirements, and usage restrictions. First-use skill license acknowledgments are stored centrally under `.licenses/<skill_name>_LICENSE.txt` in your workspace root (ignored by `.gitignore`).
 
 Full per-source matrix: [docs/inventory/data-source-license-matrix.md](docs/inventory/data-source-license-matrix.md).
 

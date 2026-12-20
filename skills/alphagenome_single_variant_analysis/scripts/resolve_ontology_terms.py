@@ -44,6 +44,7 @@ Examples:
 # ///
 
 import argparse
+import difflib
 import json
 import os
 import pathlib
@@ -66,11 +67,16 @@ SkillError = errors.SkillError
 DataSourceError = errors.DataSourceError
 skill_error_to_dict = errors.skill_error_to_dict
 
-import dotenv
+try:
+  import dotenv
+except ModuleNotFoundError:
+  dotenv = None
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 RESOURCES_DIR = os.path.join(SCRIPT_DIR, "..", "resources")
 MAPPING_FILE = os.path.join(RESOURCES_DIR, "tissue_ontology_mapping.json")
+_FUZZY_RATIO_THRESHOLD = 0.7
+_KEYWORD_PREFIX_LENGTH = 5
 
 
 def normalize_and_split(text: str) -> set[str]:
@@ -95,13 +101,29 @@ def search_ontology(
     full_text = f"{curie} {name} {str(data)}"
     record_words = normalize_and_split(full_text)
 
-    # Calculate intersection score
-    # Score is the number of query words found in the record
-    score = len(query_words & record_words)
-
-    # Give extra weight if the word is in the specific name
+    # Calculate match score with fuzzy matching
+    score = 0.0
     name_words = normalize_and_split(name)
-    score += len(query_words & name_words) * 2.0
+    for qw in query_words:
+      if qw in record_words:
+        score += 1.0
+        if qw in name_words:
+          score += 2.0
+      else:
+        # Match if fuzzy similarity exceeds threshold or shares common prefix
+        for rw in record_words:
+          matcher = difflib.SequenceMatcher(isjunk=None, a=qw, b=rw)
+          longest = matcher.find_longest_match(0, len(qw), 0, len(rw))
+          shares_prefix = (
+              longest.size >= _KEYWORD_PREFIX_LENGTH
+              and longest.a == 0
+              and longest.b == 0
+          )
+          if matcher.ratio() >= _FUZZY_RATIO_THRESHOLD or shares_prefix:
+            score += 0.5
+            if rw in name_words:
+              score += 1.0
+            break
 
     if score > 0:
       results.append({
@@ -119,7 +141,8 @@ def search_ontology(
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-  dotenv.load_dotenv(os.path.expanduser("~/.env"))
+  if dotenv is not None:
+    dotenv.load_dotenv(os.path.expanduser("~/.env"))
   parser = argparse.ArgumentParser(
       description="Resolves ontology terms by searching available tracks."
   )
@@ -129,16 +152,22 @@ def main(argv: Sequence[str] | None = None) -> None:
   parser.add_argument(
       "--limit", type=int, default=10, help="Max number of results to return."
   )
+  parser.add_argument(
+      "--mapping_path",
+      default=MAPPING_FILE,
+      help="Path to tissue_ontology_mapping.json.",
+  )
   args = parser.parse_args(argv)
 
-  if not os.path.exists(MAPPING_FILE):
+  mapping_path = args.mapping_path
+  if not os.path.exists(mapping_path):
     raise DataSourceError(
-        f"Mapping file not found at {MAPPING_FILE}."
+        f"Mapping file not found at {mapping_path}."
         " Please run generate_ontology_mapping.py first to generate it.",
         source="alphagenome",
     )
 
-  with open(MAPPING_FILE, "r") as f:
+  with open(mapping_path, "r") as f:
     mapping = json.load(f)
 
   results = search_ontology(args.query, mapping, args.limit)

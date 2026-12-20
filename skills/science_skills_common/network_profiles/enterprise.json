@@ -189,6 +189,14 @@
       "license_note": "遵守 RCSB PDB / wwPDB 数据使用和署名要求。",
       "official_download": "https://files.rcsb.org/download/"
     },
+    "predictingthepast": {
+      "official_api": "https://predictingthepast.com",
+      "mirrors": [],
+      "alternatives": [],
+      "strategy": "customize_per_enterprise_network",
+      "license_note": "遵守 Aeneas / Ithaca 开源模型与底层碑铭数据集（PHI、EDR、EDH、EDCS_ETL）的署名及使用条款。",
+      "official_download": "https://storage.googleapis.com/ithaca-resources/models"
+    },
     "protein_msa": {
       "official_api": "https://www.ebi.ac.uk/Tools/services/rest/clustalo/",
       "mirrors": [],

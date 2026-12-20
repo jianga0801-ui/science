@@ -114,7 +114,10 @@ DEFAULT_JITTER_SECS: float = 0.5
 FAST_FAIL_MAX_RETRIES: int = 1
 FAST_FAIL_TIMEOUT_SECS: float = 10.0
 FAST_FAIL_BACKOFF_MAX_SECS: float = 5.0
-_DEFAULT_USER_AGENT: str = "science-skills/1.0.0"
+_DEFAULT_USER_AGENT: str = "science-skills/1.1.0"
+_NON_RETRYABLE_429_MARKERS: tuple[str, ...] = (
+    "plan upgrade required",
+)
 DEFAULT_CHARSET: str = "utf-8"
 PROJECT_NAME: str = "science-skills"
 SKILL_REFERER_TEMPLATE: str = (
@@ -418,6 +421,33 @@ class _RateLimiter:
         f.flush()
 
 
+def _decompress_if_gzip(data: bytes) -> bytes:
+  """Decompress *data* if it starts with the gzip magic header (``\\x1f\\x8b``).
+
+  Falls back to returning *data* unchanged if decompression fails.
+  """
+  if data.startswith(b"\x1f\x8b"):
+    try:
+      return gzip.decompress(data)
+    except (gzip.BadGzipFile, OSError):
+      return data
+  return data
+
+
+def is_non_retryable_429(
+    status_code: int | None, body: bytes | None
+) -> bool:
+  """Return True if an HTTP 429 error cannot be resolved by retrying.
+
+  Some APIs (e.g. OpenAlex) return HTTP 429 for plan-gated features
+  (``Plan upgrade required``) rather than transient rate limiting.
+  """
+  if status_code != 429 or not body:
+    return False
+  decoded = _decompress_if_gzip(body).decode("utf-8", errors="replace").lower()
+  return any(marker in decoded for marker in _NON_RETRYABLE_429_MARKERS)
+
+
 def _maybe_decompress(
     response: http.client.HTTPResponse,
 ) -> http.client.HTTPResponse | gzip.GzipFile:
@@ -520,7 +550,7 @@ class HttpError(Exception):
   def json(self) -> Any:
     """Attempt to parse the error body as JSON."""
     # Let the JSON decode fail with JSONDecodeError if the body is empty
-    body = self.body or b""
+    body = _decompress_if_gzip(self.body or b"")
     return json.loads(body.decode("utf-8"))
 
   @classmethod
@@ -571,13 +601,13 @@ class HttpResponse:
     self.encoding = encoding or "utf-8"
 
   def json(self) -> Any:
-    """Parse the response body as JSON."""
-    return json.loads(self.data.decode(self.encoding))
+    """Parse the response body as JSON (transparently decompressing gzip)."""
+    return json.loads(_decompress_if_gzip(self.data).decode(self.encoding))
 
   @property
   def text(self) -> str:
-    """Decode the response body using the detected charset."""
-    return self.data.decode(self.encoding)
+    """Decode the response body using the detected charset (transparently decompressing gzip)."""
+    return _decompress_if_gzip(self.data).decode(self.encoding)
 
   def __repr__(self) -> str:
     return (
@@ -1036,6 +1066,7 @@ class HttpClient:
 
         if (
             status in self.retryable_status_codes
+            and not is_non_retryable_429(status, error_body)
             and attempt < effective_retries
         ):
           next_min_sleep = self._compute_backoff(attempt, retry_after)

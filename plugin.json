@@ -1,7 +1,7 @@
 {
   "name": "science-skills",
-  "version": "1.0.0",
-  "description": "Open-source agent skills bundle for scientific database workflows, with China-network awareness, Chinese query normalization helpers, and local diagnostics.",
+  "version": "1.1.0",
+  "description": "Open-source agent skills bundle for general scientific research workflows (life sciences, chemistry, clinical, literature, and digital humanities), with China-network awareness, Chinese query normalization helpers, and local diagnostics.",
   "author": {
     "name": "Jinxiao Wang"
   },

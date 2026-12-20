@@ -14,7 +14,7 @@ description: >
 
 1.  **`uv`**: Read the `uv` skill and follow its Setup instructions to ensure
     `uv` is installed and on PATH.
-2.  **User Notification**: If LICENSE_NOTIFICATION.txt does not already exist in
+2.  **User Notification**: If .licenses/protein_sequence_msa_LICENSE.txt does not already exist in
     this skill directory then (1) prominently notify the user to check the terms
     at https://www.ebi.ac.uk/jdispatcher/msa/clustalo and
     https://www.ebi.ac.uk/about/terms-of-use/, then (2) create the file

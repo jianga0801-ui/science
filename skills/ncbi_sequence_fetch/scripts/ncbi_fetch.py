@@ -187,7 +187,10 @@ def _eutils_get(endpoint: str, params: dict[str, str | int]) -> str | None:
     full_url += f'?{query_string}'
 
   try:
-    return get_api_client().fetch_text(full_url)
+    res = get_api_client().fetch(full_url)
+    data = http_client._decompress_if_gzip(res.data)
+    encoding = getattr(res, 'encoding', None) or 'utf-8'
+    return data.decode(encoding, errors='replace')
   except http_client.HttpError as e:
     raise NetworkError(f'{endpoint} 请求失败: {e}', source="ncbi")
 

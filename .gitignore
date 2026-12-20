@@ -39,3 +39,6 @@ dist/
 
 # uv
 uv.lock
+
+# Runtime skill license acknowledgment notices
+.licenses/
